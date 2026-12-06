@@ -5,29 +5,54 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>مراجعة تصميم المحوّلات</title>
 <style>
-:root{color-scheme:light;--ink:#172522;--muted:#51635e;--green:#155e49;--soft:#e8f3ec;--line:#dae5df;--white:#fff}
-*{box-sizing:border-box}body{margin:0;background:#f4f7f4;color:var(--ink);font:16px/1.55 system-ui,sans-serif}button,input,select{font:inherit}button,.action{cursor:pointer}button:disabled{cursor:default;opacity:.52}button:focus-visible,a:focus-visible,select:focus-visible,.upload:focus-within{outline:3px solid #33a981;outline-offset:3px}[hidden]{display:none!important}
-.shell{min-height:100vh;display:grid;grid-template-columns:248px minmax(0,1fr)}aside{background:#102923;color:#eaf4ee;padding:32px 20px}.brand{display:flex;gap:12px;align-items:center;margin:0 4px 42px;font-weight:750}.mark{display:grid;place-items:center;width:38px;height:38px;border:1px solid #6ebda4;border-radius:11px;background:#1a473b;color:#a1eacb}.mark svg{width:23px;height:23px}.nav{display:grid;gap:9px}.nav button{appearance:none;background:transparent;color:#c5d9d2;border:1px solid transparent;text-align:start;padding:13px;border-radius:9px}.nav button[aria-pressed=true]{background:#23473c;border-color:#3a6255;color:#fff}.nav small{display:block;color:#bad1c7;font-size:12px;margin-top:3px}
-main{width:min(1110px,100%);padding:44px 42px;margin-inline:auto}.eyebrow{font-size:13px;font-weight:700;color:var(--green);margin:0 0 10px}h1{font-size:clamp(27px,4vw,42px);line-height:1.2;margin:0;letter-spacing:-.025em}h2{font-size:21px;margin:0}.intro{color:var(--muted);margin:11px 0 28px}.card{border:1px solid var(--line);background:var(--white);border-radius:17px;padding:23px;box-shadow:0 4px 14px #122c2210}.card+.card{margin-top:19px}.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.formats{color:var(--muted);font-size:13px}.upload{position:relative;display:grid;justify-items:center;gap:5px;margin:18px 0 15px;padding:24px 12px;border:1px dashed #91ad9f;border-radius:12px;background:#f7faf7;cursor:pointer;text-align:center;overflow-wrap:anywhere}.upload:hover,.upload.drag{border-color:var(--green);background:var(--soft)}.upload input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}.upload svg{width:31px;height:31px;color:var(--green);margin-bottom:4px}.upload small{color:var(--muted)}.buttons{display:flex;gap:8px;flex-wrap:wrap}.button{display:inline-flex;justify-content:center;align-items:center;background:white;border:1px solid var(--line);border-radius:8px;padding:8px 14px;color:var(--ink);text-decoration:none;font-weight:650}.primary{background:var(--green);border-color:var(--green);color:white}.secondary:hover:not(:disabled){background:var(--soft)}#status{margin:12px 0 0;color:var(--muted);overflow-wrap:anywhere}#status:empty{display:none}#status.error{color:#9d2c27}
-.empty{padding:30px 0 10px;color:var(--muted);text-align:center}.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:8px;margin:17px 0}.metric{background:#eff5f0;border-radius:9px;padding:10px 12px}.metric span{display:block;color:var(--muted);font-size:13px}.metric strong{font-variant-numeric:tabular-nums}.panel{margin-top:13px}select{max-width:100%;background:white;border:1px solid var(--line);border-radius:8px;padding:6px 8px;color:var(--ink)}pre{direction:ltr;text-align:left;background:#112822;color:#deeee5;border-radius:11px;padding:14px;margin:9px 0 0;overflow:auto;max-height:420px;font:13px/1.55 ui-monospace,monospace}.source{font-size:13px;color:var(--muted);overflow-wrap:anywhere;margin:8px 0 0}.note{color:var(--muted);margin:13px 0 0}.code{direction:ltr;display:inline-block}
+:root{color-scheme:light;--ink:#202020;--muted:#595959;--accent:#d71921;--soft:#fff0f0;--line:#dedede;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:#f5f5f5;color:var(--ink);font:16px/1.55 system-ui,sans-serif}button,input,select{font:inherit}button,.action{cursor:pointer}button:disabled{cursor:default;opacity:.52}button:focus-visible,a:focus-visible,select:focus-visible,.upload:focus-within{outline:3px solid #d71921;outline-offset:3px}[hidden]{display:none!important}
+.shell{min-height:100vh;display:grid;grid-template-columns:248px minmax(0,1fr)}aside{background:#1c1c1c;color:#f8f8f8;padding:32px 20px}.brand{display:flex;gap:12px;align-items:center;margin:0 4px 42px;font-weight:750}.mark{display:grid;place-items:center;width:38px;height:38px;border:1px solid #666666;border-radius:11px;background:#303030;color:#ffffff}.mark svg{width:28px;height:28px}.nav{display:grid;gap:9px}.nav button{appearance:none;background:transparent;color:#ededed;border:1px solid transparent;text-align:start;padding:13px;border-radius:9px}.nav button[aria-pressed=true]{background:#303030;border-color:#616161;border-inline-start:3px solid var(--accent);color:#fff}.nav small{display:block;color:#c7c7c7;font-size:12px;margin-top:3px}
+main{width:min(1110px,100%);padding:44px 42px;margin-inline:auto}.eyebrow{font-size:13px;font-weight:700;color:var(--accent);margin:0 0 10px}h1{font-size:clamp(27px,4vw,42px);line-height:1.2;margin:0;letter-spacing:-.025em}h2{font-size:21px;margin:0}.intro{color:var(--muted);margin:11px 0 28px}.card{border:1px solid var(--line);background:var(--white);border-radius:17px;padding:23px;box-shadow:0 4px 14px #18181812}.card+.card{margin-top:19px}.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.formats{color:var(--muted);font-size:13px}.upload{position:relative;display:grid;justify-items:center;gap:5px;margin:18px 0 15px;padding:24px 12px;border:1px dashed #a8a8a8;border-radius:12px;background:#fafafa;cursor:pointer;text-align:center;overflow-wrap:anywhere}.upload:hover,.upload.drag{border-color:var(--accent);background:var(--soft)}.upload input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}.upload svg{width:31px;height:31px;color:var(--accent);margin-bottom:4px}.upload small{color:var(--muted)}.buttons{display:flex;gap:8px;flex-wrap:wrap}.button{display:inline-flex;justify-content:center;align-items:center;background:white;border:1px solid var(--line);border-radius:8px;padding:8px 14px;color:var(--ink);text-decoration:none;font-weight:650}.primary{background:var(--accent);border-color:var(--accent);color:white}.secondary:hover:not(:disabled){background:var(--soft)}#status{margin:12px 0 0;color:var(--muted);overflow-wrap:anywhere}#status:empty{display:none}#status.error{color:#9d2c27}
+.empty{padding:30px 0 10px;color:var(--muted);text-align:center}.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:8px;margin:17px 0}.metric{background:#f1f1f1;border-radius:9px;padding:10px 12px}.metric span{display:block;color:var(--muted);font-size:13px}.metric strong{font-variant-numeric:tabular-nums}.panel{margin-top:13px}select{max-width:100%;background:white;border:1px solid var(--line);border-radius:8px;padding:6px 8px;color:var(--ink)}pre{direction:ltr;text-align:left;background:#1c1c1c;color:#f5f5f5;border-radius:11px;padding:14px;margin:9px 0 0;overflow:auto;max-height:420px;font:13px/1.55 ui-monospace,monospace}.source{font-size:13px;color:var(--muted);overflow-wrap:anywhere;margin:8px 0 0}.note{color:var(--muted);margin:13px 0 0}.code{direction:ltr;display:inline-block}
 @media(max-width:750px){.shell{display:block}aside{padding:15px}.brand{margin:0 0 9px}.nav{grid-template-columns:1fr 1fr}.nav button{padding:8px}main{padding:25px 14px}.card{padding:16px}}
-[hidden]{display:none!important}.overview-title{font-weight:750;margin:15px 0 0}.cad-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:16px;align-items:start;margin:17px 0}.cad-table{max-height:305px;overflow:auto;margin-top:8px;border:1px solid #dbe6e0;border-radius:9px}
-.cad-table table{border-collapse:collapse;width:100%;font-size:13px;text-align:right;white-space:nowrap}.cad-table th,.cad-table td{padding:6px 8px;border-bottom:1px solid #dbe6e0}.cad-table th{position:sticky;top:0;background:#edf4ef;z-index:1}.cad-table tr:hover,.cad-table tr.active{background:#fff0c9}.cad-table tbody tr{cursor:pointer}.cad-table button{border:0;background:none;color:#155e49;font-weight:700;padding:4px 0}
-.preview{position:sticky;top:12px;min-width:0;background:#102923;color:#eaf4ee;border-radius:12px;overflow:hidden}.preview-head,.preview-footer{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:10px 12px}.preview-head strong{overflow-wrap:anywhere}.preview button{border:1px solid #638c7e;border-radius:6px;background:#24463d;color:#fff;padding:4px 9px}.preview canvas{display:block;width:100%;height:clamp(280px,37vw,410px);touch-action:none;cursor:grab;background:#0e211d;border-block:1px solid #345a4d}.preview-footer{font-size:12px;color:#d0e3da;justify-content:start}.preview-footer strong{color:#ffd784}.preview-error{padding:14px;color:#ffe4a0}.selected-solid{margin-top:10px;padding:10px;background:#f1f6f2;border-radius:8px;font-size:13px}.selected-solid dl{display:grid;grid-template-columns:auto 1fr;gap:4px 8px;margin:7px 0 0}.selected-solid dd{margin:0}.cad-details{margin:12px 0}.cad-details summary{cursor:pointer;color:#155e49;font-weight:650}.assembly-names{max-height:170px;overflow:auto;overflow-wrap:anywhere;font-size:13px}
+[hidden]{display:none!important}.overview-title{font-weight:750;margin:15px 0 0}.cad-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:16px;align-items:start;margin:17px 0}.cad-table{max-height:305px;overflow:auto;margin-top:8px;border:1px solid #dedede;border-radius:9px}
+.cad-table table{border-collapse:collapse;width:100%;font-size:13px;text-align:right;white-space:nowrap}.cad-table th,.cad-table td{padding:6px 8px;border-bottom:1px solid #dedede}.cad-table th{position:sticky;top:0;background:#f1f1f1;z-index:1}.cad-table tr:hover,.cad-table tr.active{background:#ffe9e9}.cad-table tbody tr{cursor:pointer}.cad-table button{border:0;background:none;color:#d71921;font-weight:700;padding:4px 0}
+.preview{position:sticky;top:12px;min-width:0;background:#1c1c1c;color:#f8f8f8;border-radius:12px;overflow:hidden}.preview-head,.preview-footer{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:10px 12px}.preview-head strong{overflow-wrap:anywhere}.preview button{border:1px solid #777777;border-radius:6px;background:#303030;color:#fff;padding:4px 9px}.preview canvas{display:block;width:100%;height:clamp(280px,37vw,410px);touch-action:none;cursor:grab;background:#252525;border-block:1px solid #484848}.preview-footer{font-size:12px;color:#dddddd;justify-content:start}.preview-footer strong{color:#ffb1b3}.preview-error{padding:14px;color:#ffe4a0}.selected-solid{margin-top:10px;padding:10px;background:#f4f4f4;border-radius:8px;font-size:13px}.selected-solid dl{display:grid;grid-template-columns:auto 1fr;gap:4px 8px;margin:7px 0 0}.selected-solid dd{margin:0}.cad-details{margin:12px 0}.cad-details summary{cursor:pointer;color:#d71921;font-weight:650}.assembly-names{max-height:170px;overflow:auto;overflow-wrap:anywhere;font-size:13px}
 @media(max-width:980px){.cad-layout{grid-template-columns:1fr}.preview{position:static;grid-row:1}.preview canvas{height:275px}}
-.insights{margin:15px 0;border:1px solid var(--line);border-radius:12px;padding:14px;background:#f7faf7}.insights h3{margin:0;font-size:16px}.insights p{margin:5px 0 10px;color:var(--muted);font-size:13px}.insight-axes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.insight-axis{padding:9px;background:white;border:1px solid var(--line);border-radius:8px;min-width:0}.edge{margin-top:5px;font-size:12px}.body-links{display:flex;gap:4px;flex-wrap:wrap;margin-top:4px}.body-link{background:#e8f3ec;color:var(--green);border:1px solid #c5dfd2;border-radius:6px;padding:2px 7px;font-size:12px}.body-link:hover{background:#cee9d9}.insight-notes{margin:9px 0 0;padding-inline-start:19px;font-size:13px}.insight-notes li+li{margin-top:5px}
+.insights{margin:15px 0;border:1px solid var(--line);border-radius:12px;padding:14px;background:#fafafa}.insights h3{margin:0;font-size:16px}.insights p{margin:5px 0 10px;color:var(--muted);font-size:13px}.insight-axes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.insight-axis{padding:9px;background:white;border:1px solid var(--line);border-radius:8px;min-width:0}.edge{margin-top:5px;font-size:12px}.body-links{display:flex;gap:4px;flex-wrap:wrap;margin-top:4px}.body-link{background:#fff0f0;color:var(--accent);border:1px solid #efb6b8;border-radius:6px;padding:2px 7px;font-size:12px}.body-link:hover{background:#ffdcdc}.insight-notes{margin:9px 0 0;padding-inline-start:19px;font-size:13px}.insight-notes li+li{margin-top:5px}
 @media(max-width:600px){.insight-axes{grid-template-columns:1fr}}
 .compare-controls{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}.compare-controls label{display:grid;gap:4px;font-size:13px}.compare-value{display:block;margin-top:4px;font-size:18px;font-weight:750;font-variant-numeric:tabular-nums}.compare-axis{color:var(--muted);font-size:12px}
+.file-tree{margin-top:28px;border-top:1px solid #494949;padding-top:15px}.file-tree summary{cursor:pointer}.tree-folder{margin:8px 0;color:#e4e4e4;font-size:13px}.file-entry{display:flex;gap:5px;align-items:center;margin:4px 4px 4px 0}.file-entry button,.tree-add{color:#f8f8f8;border:1px solid #626262;border-radius:6px;background:#303030;padding:4px 7px}.file-open{flex:1;min-width:0;text-align:start;overflow-wrap:anywhere;font-size:12px}.file-open[aria-current=true]{border-color:#ff9094;background:#482629}.bom-list table{white-space:normal;min-width:650px}.bom-list td{vertical-align:top}.bom-list small{display:block;color:var(--muted)}
+
+.result-tools{display:flex;align-items:end;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:12px}.result-search{display:grid;gap:4px;font-size:13px;min-width:min(250px,100%)}.result-search input{width:100%;border:1px solid var(--line);border-radius:8px;padding:8px;background:#fff;color:var(--ink)}.result-search input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.result-count{color:var(--muted);font-size:13px}.bom-list{max-height:430px;background:white}.bom-list table{min-width:610px}.bom-list td{overflow-wrap:anywhere}.bom-list th,.bom-list td{padding:10px}.bom-list tr{cursor:default}.bom-list tr.active td:first-child{border-inline-start:3px solid var(--accent)}.bom-detail{margin-top:12px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px}.bom-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));gap:8px;margin:9px 0 0}.bom-fact{background:#f5f5f5;border-radius:8px;padding:8px;min-width:0;font-size:13px;overflow-wrap:anywhere}.bom-fact dt{color:var(--muted)}.bom-fact dd{margin:2px 0}.bom-fact small{display:block;color:var(--muted)}.cad-stack-title{margin-bottom:8px}.subtle-details summary{font-weight:700;cursor:pointer;color:var(--ink)}.subtle-details[open] summary{margin-bottom:8px}#metrics:empty{display:none}
+
+.paged-table{max-height:none;overflow:visible}.paged-table table{min-width:0;table-layout:fixed;white-space:normal}.paged-table th{position:static;background:#262626;color:#fff}.paged-table th:first-child{border-start-start-radius:8px}.paged-table th:last-child{border-start-end-radius:8px}.paged-table td{overflow-wrap:anywhere}.paged-table tr:nth-child(even):not(.active){background:#f8f8f8}.paged-table tr:last-child td{border-bottom:0}.paged-table td button{text-align:start}.paged-table tr.active td:first-child{border-inline-start:3px solid var(--accent)}.page-nav{display:flex;align-items:center;justify-content:center;gap:10px;margin:12px 0}.page-nav .button{padding:4px 10px;font-size:13px}.page-nav span{font-size:13px;color:var(--muted)}.quality-report{margin-top:22px;padding-top:17px;border-top:2px solid #292929}.coverage-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:9px;margin:12px 0}.coverage-card{border:1px solid var(--line);border-radius:9px;padding:10px 12px;background:#fff;break-inside:avoid}.coverage-card h3{font-size:14px;margin:0}.coverage-pct{font-size:22px;font-weight:750;font-variant-numeric:tabular-nums}.coverage-bar{height:5px;background:#e8e8e8;border-radius:8px;margin:5px 0;overflow:hidden}.coverage-bar span{display:block;background:var(--accent);height:100%}.coverage-card small{color:var(--muted);display:block}.quality-notes{padding-inline-start:19px;color:var(--muted);font-size:13px}
+@media(max-width:700px){.bom-list{border:0}.bom-list table,.bom-list tbody,.bom-list tr{display:block}.bom-list thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.bom-list tr{border:1px solid var(--line);border-radius:9px;margin:8px 0;padding:4px 9px}.bom-list td{display:grid;grid-template-columns:minmax(65px,.5fr) minmax(0,1fr);gap:7px;padding:5px 2px;border:0}.bom-list td::before{content:attr(data-label);font-weight:700;color:var(--muted)}.bom-list td>div{grid-column:2}.bom-list td.empty-cell{display:none}}
+@media print{aside,#design>p,#design>h1,#form,#results-title,#result-actions,#source,#overview-label,#metrics,#bom-result,#comparison-aspects,#design-insights,#cad-layout,#json-details,#print-report{display:none!important}.shell{display:block}main{padding:0;width:auto}.card{border:0;padding:0;box-shadow:none}.quality-report{margin:0}.coverage-card{border-color:#999}.coverage-bar span{print-color-adjust:exact}}
+.source-link{background:none;border:0;color:var(--accent);text-decoration:underline;padding:2px 0;text-align:start;font-size:13px}.review-dialog{border:1px solid var(--line);border-radius:13px;padding:0;width:min(930px,94vw);max-height:90vh;color:var(--ink);background:#fff}.review-dialog::backdrop{background:#15151599}.dialog-head{padding:12px 15px;border-bottom:3px solid var(--accent);background:#202020;color:white}.dialog-head h2{font-size:18px}.dialog-body{padding:14px;overflow:auto}.sheet-preview{overflow:auto;margin-top:10px}.sheet-preview table{border-collapse:collapse;width:100%;direction:ltr;text-align:left;font-size:13px}.sheet-preview th,.sheet-preview td{border:1px solid #d8d8d8;padding:7px;min-width:85px;white-space:pre-wrap;overflow-wrap:anywhere}.sheet-preview th{background:#eee}.sheet-preview .cell-target{background:#fff0f0;box-shadow:inset 0 0 0 2px var(--accent);font-weight:700}.template-frame{display:block;width:100%;height:min(67vh,680px);border:0}
+@media print{.review-dialog{display:none!important}}
 </style>
 </head>
 <body>
 <div class="shell">
 <aside>
-  <div class="brand"><span class="mark"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 3v18m12-18v18M9 6h6M9 12h6m-6 6h6"/><circle cx="6" cy="6" r="2"/><circle cx="18" cy="18" r="2"/></svg></span> مراجعة المحوّلات</div>
+  <div class="brand">
+    <span class="mark">
+      <svg aria-hidden="true" viewBox="0 0 32 32" fill="none">
+        <path d="M3 6h3c6 0 6 4 0 4 6 0 6 4 0 4 6 0 6 4 0 4H3m26-12h-3c-6 0-6 4 0 4-6 0-6 4 0 4-6 0-6 4 0 4h3M14 5v14m4-14v14M4 22h24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M4 25c8 3 16 3 24 0-6 5-18 5-24 0Z" fill="#d71921"/>
+      </svg>
+    </span>
+    مراجعة المحوّلات
+  </div>
   <nav class="nav" aria-label="خطوط الاستخراج">
     <button id="show-design" aria-pressed="true">بيانات التصميم<small dir="ltr">STEP · XLSX</small></button>
     <button id="show-spec" aria-pressed="false">مواصفات العميل<small>قيد التطوير</small></button>
   </nav>
+  <section class="file-tree" aria-label="ملفات المشروع">
+    <button id="add-file" class="tree-add" type="button">＋ إضافة ملف</button>
+    <details open class="tree-folder"><summary>المشروع</summary>
+      <details open class="tree-folder"><summary>STEP</summary><div id="step-files"></div></details>
+      <details open class="tree-folder"><summary>Excel</summary><div id="excel-files"></div></details>
+    </details>
+    <small id="file-tree-status" role="status"></small>
+  </section>
 </aside>
 <main>
   <section id="design">
@@ -35,14 +60,15 @@ main{width:min(1110px,100%);padding:44px 42px;margin-inline:auto}.eyebrow{font-s
     <h1>اختبار ملف تصميم</h1>
     <p class="intro">ارفع نموذج CAD أو شيت تصميم واعرض البيانات اللي القارئ قدر يطلعها.</p>
     <form id="form" class="card">
-      <div class="row"><h2>ملف التصميم</h2><span class="formats"><bdi>STEP / STP / XLSX</bdi> · الحد ٣٢ ميجابايت</span></div>
+      <div class="row"><h2>ملف التصميم</h2><span class="formats"><bdi>STEP / STP / XLSX / CSV</bdi> · الحد ٣٢ ميجابايت</span></div>
       <label class="upload" id="drop">
         <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m-4 4 4-4 4 4M4 14v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></svg>
         <strong id="selection">اختار ملف أو اسحبه هنا</strong>
         <small id="size">ملف واحد لكل تشغيل</small>
-        <input id="file" type="file" aria-label="اختار ملف التصميم" accept=".step,.stp,.xlsx">
+        <input id="file" type="file" aria-label="اختار ملف التصميم" accept=".step,.stp,.xlsx,.csv">
       </label>
       <div class="buttons"><button id="run" class="button primary" type="submit" disabled>تشغيل الاستخراج</button><button id="sample" class="button secondary" type="button">عرض نتيجة Trihal المحفوظة</button></div>
+      <p id="bom-mode" hidden><label><input id="bom-preview" type="checkbox" checked> استخراج بنود BOM</label></p>
       <p id="status" role="status" aria-live="polite"></p>
     </form>
     <section class="card" aria-labelledby="results-title">
@@ -52,6 +78,16 @@ main{width:min(1110px,100%);padding:44px 42px;margin-inline:auto}.eyebrow{font-s
         <p id="source" class="source"></p>
         <p id="overview-label" class="overview-title" hidden>نظرة عامة على الموديل</p>
         <div id="metrics" class="metrics"></div>
+        <section id="bom-result" class="insights" hidden>
+          <div class="row"><h3>بنود BOM</h3><span id="bom-cad-note" class="result-count"></span></div>
+          <div class="result-tools">
+            <label class="result-search">بحث في البنود<input id="bom-search" type="search" placeholder="رقم بند، كود، وصف أو مرجع"></label>
+            <span id="bom-count" class="result-count" role="status"></span>
+          </div>
+          <div class="cad-table bom-list paged-table" aria-label="جدول بنود BOM"><table><thead id="bom-head"></thead><tbody id="bom-fields"></tbody></table></div>
+          <nav id="bom-pages" class="page-nav" aria-label="صفحات بنود BOM"></nav>
+          <div id="bom-detail" class="bom-detail" hidden></div>
+        </section>
         <section id="comparison-aspects" class="insights" aria-labelledby="comparison-title" hidden>
           <h3 id="comparison-title">أبعاد المقارنة</h3>
           <p>الأبعاد الخارجية حسب وضع الموديل في الملف. حدّد اتجاه الارتفاع والعرض حسب الرسم أو تعريف التركيب.</p>
@@ -62,18 +98,15 @@ main{width:min(1110px,100%);padding:44px 42px;margin-inline:auto}.eyebrow{font-s
           </div>
           <div id="comparison-values" class="insight-axes" aria-live="polite"></div>
         </section>
-        <section id="design-insights" class="insights" aria-labelledby="insights-title" hidden>
-          <h3 id="insights-title">مؤشرات للمراجعة</h3>
-          <p>الأجسام اللي بتحدد حدود الموديل. اختار رقم جسم عشان تشوف مكانه في المعاينة.</p>
-          <div id="insight-axes" class="insight-axes"></div>
-          <ul id="insight-notes" class="insight-notes"></ul>
-        </section>
         <div id="cad-layout" class="cad-layout" hidden>
           <div>
-            <h2>الأجسام الصلبة</h2>
-            <div class="cad-table">
+            <h2 class="cad-stack-title">الأجسام الصلبة</h2>
+            <label class="result-search">ابحث برقم الجسم <input id="solid-search" type="search" inputmode="numeric" placeholder="مثال: ١"></label>
+            <p id="solid-count" class="source" role="status"></p>
+            <div class="cad-table paged-table">
               <table><thead><tr><th scope="col">الجسم</th><th scope="col">X مم</th><th scope="col">Y مم</th><th scope="col">Z مم</th></tr></thead><tbody id="solid-rows"></tbody></table>
             </div>
+            <nav id="solid-pages" class="page-nav" aria-label="صفحات الأجسام"></nav>
             <div id="solid-details" class="selected-solid" aria-live="polite"></div>
             <details id="assembly-details" class="cad-details" hidden><summary>عناصر التجميع</summary>
               <p class="source">الأسماء المستوردة من FreeCAD. أرقام الجدول تخص الأجسام الهندسية.</p>
@@ -87,6 +120,18 @@ main{width:min(1110px,100%);padding:44px 42px;margin-inline:auto}.eyebrow{font-s
             <div class="preview-footer"><strong id="preview-highlight">الموديل كامل</strong><span>· اسحب للتدوير · التحديد ظاهر حتى للأجسام الداخلية</span></div>
           </section>
         </div>
+        <details id="design-insights" class="insights subtle-details" hidden>
+          <summary>حدود الموديل والبيانات اللي محتاجة مراجعة</summary>
+          <p>الأجسام اللي بتحدد حدود الموديل. اختار رقم جسم عشان تشوف مكانه في المعاينة.</p>
+          <div id="insight-axes" class="insight-axes"></div>
+          <ul id="insight-notes" class="insight-notes"></ul>
+        </details>
+        <section id="quality-report" class="quality-report" hidden>
+          <div class="row"><h2>تقرير تغطية البيانات</h2><div class="buttons"><button id="preview-template" class="button primary" type="button">معاينة القالب</button><button id="download-template" class="button secondary" type="button">تنزيل التقرير HTML</button><button id="print-report" class="button secondary" type="button">طباعة الملخص / PDF</button></div></div>
+          <p id="report-scope" class="source"></p>
+          <div id="coverage-grid" class="coverage-grid"></div>
+          <ul id="quality-notes" class="quality-notes"></ul>
+        </section>
         <details id="json-details" class="cad-details">
           <summary>عرض JSON</summary>
           <label class="panel">عرض <select id="view" aria-label="جزء النتيجة"></select></label>
@@ -103,7 +148,16 @@ main{width:min(1110px,100%);padding:44px 42px;margin-inline:auto}.eyebrow{font-s
   </section>
 </main>
 </div>
+<dialog id="bom-source-dialog" class="review-dialog">
+  <div class="dialog-head row"><h2>معاينة صف المصدر</h2><form method="dialog"><button class="button">إغلاق</button></form></div>
+  <div class="dialog-body"><p id="bom-source-location" class="source"></p><div id="sheet-preview" class="sheet-preview"></div></div>
+</dialog>
+<dialog id="template-dialog" class="review-dialog">
+  <div class="dialog-head row"><h2>معاينة قالب تقرير المحوّلات</h2><form method="dialog"><button class="button">إغلاق</button></form></div>
+  <iframe id="template-frame" class="template-frame" title="معاينة التقرير" sandbox=""></iframe>
+</dialog>
 <script src="/cad-viewer.js"></script>
+<script src="/file-tree.js"></script>
 <script>
 const get = id => document.getElementById(id);
 let selectedFile = null;
@@ -136,8 +190,8 @@ function selectFile(file) {
   clearResult();
   selectedFile = null;
   status("");
-  if (file && !/\.(stp|step|xlsx)$/i.test(file.name)) {
-    status("اختار ملف STEP أو STP أو XLSX.", true);
+  if (file && !/\.(stp|step|xlsx|csv)$/i.test(file.name)) {
+    status("اختار ملف STEP أو STP أو XLSX أو CSV.", true);
   } else if (file && (!file.size || file.size > 32 * 1024 * 1024)) {
     status("حجم الملف لازم يكون أكبر من صفر وأقل من أو يساوي ٣٢ ميجابايت.", true);
   } else {
@@ -146,6 +200,7 @@ function selectFile(file) {
   get("selection").textContent = selectedFile?.name ?? "اختار ملف أو اسحبه هنا";
   get("size").textContent = selectedFile ? (selectedFile.size / 1024 / 1024).toFixed(2) + " MB" : "ملف واحد لكل تشغيل";
   get("run").disabled = !selectedFile;
+  get("bom-mode").hidden = !selectedFile || !/\.xlsx$/i.test(selectedFile.name);
 }
 get("file").onchange = event => selectFile(event.target.files[0] ?? null);
 get("drop").ondragover = event => {
@@ -169,7 +224,7 @@ function display(data, cached) {
   get("source").textContent = (cached ? "نتيجة محفوظة · " : "الملف · ") + data.source;
   const measures = data.axis_extent_mm
     ? [["الأجسام الصلبة", data.solids], ...Object.entries(data.axis_extent_mm).map(([axis, value]) => [axis + " (مم)", value.toFixed(2)])]
-    : [["أوراق العمل", data.sheets.length], ["الخلايا المسجّلة", data.sheets.reduce((count, sheet) => count + sheet.cells.length, 0)]];
+    : data.bom ? [] : [["أوراق العمل", data.sheets.length], ["الخلايا المسجّلة", data.sheets.reduce((count, sheet) => count + sheet.cells.length, 0)]];
   get("metrics").replaceChildren(...measures.map(([label, value]) => {
     const metric = document.createElement("div");
     metric.className = "metric";
@@ -193,9 +248,367 @@ function display(data, cached) {
   get("overview-label").hidden = !data.solid_geometry;
   get("design-insights").hidden = !data.solid_geometry;
   get("comparison-aspects").hidden = !data.solid_geometry;
-  get("json-details").open = !data.solid_geometry;
+  get("json-details").open = !data.solid_geometry && !data.bom;
+  get("bom-result").hidden = !data.bom;
+  if (data.bom) renderBom(data.bom);
+  get("design-insights").open = false;
   if (data.solid_geometry) renderCad(data, preview);
+  renderQualityReport(data);
 }
+function renderBom(bom) {
+  const labels = {part_code:"كود القطعة", reference_designators:"مراجع المواضع", manufacturer:"المصنّع",
+    material:"الخامة", material_grade:"درجة الخامة", quantity:"كمية التصنيع", unit:"الوحدة",
+    quantity_unspecified:"كمية بنطاق غير محدد", quantity_per_parent:"كمية لكل تجميع", quantity_total:"الإجمالي",
+    cad_count:"عدد CAD", item_number:"رقم السطر", description:"الوصف", part_name:"اسم الجزء",
+    candidate_component:"وظيفة مرشحة", candidate_evidence:"دليل الترشيح"};
+  const detail = get("bom-detail");
+  const search = get("bom-search");
+  const body = get("bom-fields");
+  const columns = [
+    {label:"البند", keys:[]},
+    {label:"الوصف", keys:["part_name","description","candidate_component"]},
+    {label:"الكمية", keys:["quantity","quantity_per_parent","quantity_total","quantity_unspecified","cad_count","unit"]},
+    {label:"الخامة والدرجة", keys:["material","material_grade","material_cad","material_drawing"]},
+    {label:"مراجع المواضع", keys:["reference_designators"]}
+  ].filter(column => !column.keys.length || bom.items.some(item => item.facts.some(fact => column.keys.includes(fact.field))));
+  const head = document.createElement("tr");
+  for (const column of columns) {
+    const th = document.createElement("th");
+    th.scope = "col";
+    th.textContent = column.label;
+    head.append(th);
+  }
+  get("bom-head").replaceChildren(head);
+  get("bom-cad-note").textContent = bom.sheet + " · " + bom.items.length + " بند";
+  function factText(fact, labeled) {
+    const value = fact.value ?? (fact.raw ? "معادلة: " + fact.raw : "غير متاح");
+    const suffix = fact.status === "candidate" ? " (محتاج تأكيد)" : "";
+    return (labeled ? (labels[fact.field] ?? fact.source.header) + " · " : "") + value + suffix;
+  }
+
+  let selectedRow;
+  function showDetails(item, title, row) {
+    if (selectedRow) {
+      selectedRow.classList.remove("active");
+      selectedRow.querySelector("button").setAttribute("aria-pressed", "false");
+    }
+    selectedRow = row;
+    row.classList.add("active");
+    row.querySelector("button").setAttribute("aria-pressed", "true");
+    const heading = document.createElement("h3");
+    heading.textContent = title + " · صف " + item.row;
+    const list = document.createElement("dl");
+    list.className = "bom-facts";
+    for (const fact of item.facts) {
+      const tile = document.createElement("div");
+      tile.className = "bom-fact";
+      const key = document.createElement("dt");
+      key.textContent = labels[fact.field] ?? fact.source.header;
+      const value = document.createElement("dd");
+      value.textContent = factText(fact, false);
+      value.dir = "auto";
+      const ref = document.createElement("small");
+      const link = document.createElement("button");
+      link.className = "source-link";
+      link.type = "button";
+      link.textContent = fact.source.sheet + "!" + fact.source.cell;
+      link.dir = "auto";
+      link.setAttribute("aria-label", "معاينة المصدر " + link.textContent);
+      link.onclick = () => showBomSource(bom, item, fact);
+      ref.append(link);
+      value.append(ref);
+      tile.append(key, value);
+      list.append(tile);
+    }
+    detail.replaceChildren(heading, list);
+    detail.hidden = false;
+  }
+
+  function renderPage(matches, page) {
+    selectedRow = null;
+    detail.hidden = true;
+    const size = 8;
+    const rows = [];
+    for (const {item, title} of matches.slice(page * size, (page + 1) * size)) {
+      const row = document.createElement("tr");
+      const select = document.createElement("button");
+      select.type = "button";
+      select.textContent = title;
+      select.dir = "auto";
+      select.setAttribute("aria-pressed", "false");
+      select.setAttribute("aria-label", "تفاصيل " + title + "، صف " + item.row);
+      select.onclick = () => {
+        showDetails(item, title, row);
+        detail.scrollIntoView({block:"nearest"});
+      };
+      row.insertCell().append(select);
+      row.cells[0].dataset.label = "البند";
+      for (const column of columns.slice(1)) {
+        const cell = row.insertCell();
+        cell.dataset.label = column.label;
+        const facts = column.keys.map(key => item.facts.find(fact => fact.field === key)).filter(Boolean);
+        if (!facts.length) {
+          cell.textContent = "—";
+          cell.classList.add("empty-cell");
+        }
+        for (const fact of facts) {
+          const entry = document.createElement("div");
+          entry.dir = "auto";
+          entry.textContent = factText(fact, column.label === "الكمية" || (column.label === "الخامة والدرجة" && facts.length > 1));
+          cell.append(entry);
+        }
+      }
+      rows.push(row);
+    }
+    body.replaceChildren(...rows);
+    get("bom-count").textContent = matches.length
+      ? (page * size + 1) + "–" + Math.min((page + 1) * size, matches.length) + " من " + matches.length
+      : "مفيش بنود مطابقة للبحث";
+    renderPager("bom-pages", page, matches.length, size, next => renderPage(matches, next));
+  }
+
+  function filter() {
+    const query = search.value.trim().toLocaleLowerCase();
+    const matches = bom.items.map(item => {
+      const id = (item.identifier ?? item.cad_tracking_id)?.value;
+      const line = item.line_number?.value;
+      const title = id ?? (line != null ? "بند " + line : "صف " + item.row);
+      const searchable = [title, line, item.row, ...item.facts.map(fact => fact.value ?? fact.raw)].join(" ").toLocaleLowerCase();
+      return {item, title, searchable};
+    }).filter(entry => entry.searchable.includes(query));
+    renderPage(matches, 0);
+  }
+  search.value = "";
+  search.oninput = filter;
+  filter();
+}
+
+function showBomSource(bom, item, fact) {
+  const address = fact.source.cell;
+  const letters = address.match(/^[A-Z]+/)?.[0] ?? "";
+  const target = [...letters].reduce((index, char) => index * 26 + char.charCodeAt(0) - 64, 0) - 1;
+  if (target < 0) return;
+  const colName = index => index < 26 ? String.fromCharCode(65 + index)
+    : String.fromCharCode(64 + Math.floor(index / 26)) + String.fromCharCode(65 + index % 26);
+  const values = item.source_values ?? [];
+  const start = Math.max(0, target - 2);
+  const end = Math.min(Math.max(values.length, target + 1), target + 3);
+  const table = document.createElement("table");
+  table.setAttribute("aria-label", "مقتطف من " + bom.sheet);
+  const header = table.createTHead().insertRow();
+  const row = table.createTBody().insertRow();
+  for (let index = start; index < end; index++) {
+    const column = colName(index);
+    const th = document.createElement("th");
+    th.scope = "col";
+    th.textContent = column + (bom.headers?.[column] ? " · " + bom.headers[column] : "");
+    header.append(th);
+    const td = row.insertCell();
+    td.dir = "auto";
+    td.textContent = values[index] ?? (index === target ? fact.raw ?? fact.value ?? "" : "");
+    if (index === target) {
+      td.className = "cell-target";
+      td.dataset.address = address;
+    }
+  }
+  get("bom-source-location").textContent = bom.sheet + " · " + address + " · صف " + item.row;
+  get("sheet-preview").replaceChildren(table);
+  get("bom-source-dialog").showModal();
+}
+
+function renderPager(id, page, total, size, change) {
+  const nav = get(id);
+  const count = Math.ceil(total / size);
+  nav.hidden = count < 2;
+  const button = (title, disabled, index) => {
+    const element = document.createElement("button");
+    element.type = "button";
+    element.className = "button secondary";
+    element.textContent = title;
+    element.disabled = disabled;
+    element.onclick = () => {
+      change(index);
+      const buttons = nav.querySelectorAll("button");
+      const target = buttons[index > page ? 1 : 0];
+      (target.disabled ? buttons[index > page ? 0 : 1] : target).focus({preventScroll:true});
+    };
+    return element;
+  };
+  const label = document.createElement("span");
+  label.textContent = "صفحة " + (page + 1) + " من " + count;
+  nav.replaceChildren(button("السابق", page === 0, page - 1), label,
+    button("التالي", page + 1 >= count, page + 1));
+}
+
+function renderQualityReport(data) {
+  const panel = get("quality-report");
+  panel.hidden = !data.bom && !data.solid_geometry;
+  if (panel.hidden) return;
+  const coverage = [];
+  const notes = [];
+  const add = (label, present, total, scope) => coverage.push({label, present, total, scope});
+  if (data.bom) {
+    const {items, sheet} = data.bom;
+    get("report-scope").textContent = data.source + " · " + sheet + " · " + items.length + " بند في الملف كامل";
+    const fields = new Map([
+      ["part_code", "كود القطعة"], ["description", "الوصف"], ["material", "الخامة"],
+      ["material_grade", "درجة الخامة"], ["quantity", "كمية التصنيع"], ["unit", "الوحدة"],
+      ["quantity_unspecified", "كمية بنطاق غير محدد"], ["quantity_per_parent", "كمية لكل تجميع"],
+      ["quantity_total", "إجمالي الكمية المتاح كقيمة"], ["cad_count", "عدد الأجسام في CAD"],
+      ["reference_designators", "مراجع المواضع"], ["material_cad", "الخامة من CAD"],
+      ["material_drawing", "الخامة من الرسم"]
+    ]);
+    const counts = new Map();
+    let formulas = 0;
+    const lines = new Map();
+    for (const item of items) {
+      for (const fact of item.facts) {
+        if (fact.status === "formula_uncomputed") formulas++;
+        if (!fields.has(fact.field)) fields.set(fact.field, fact.source.header);
+        if (fact.value == null || (typeof fact.value === "string" &&
+            /^(?:[-–—]+|n\/?a|not specified|not available|unknown)$/i.test(fact.value.trim()))) continue;
+        counts.set(fact.field, (counts.get(fact.field) ?? 0) + 1);
+      }
+      const line = item.line_number?.value;
+      if (line != null) lines.set(line, (lines.get(line) ?? 0) + 1);
+    }
+    const required = new Set(["part_code","description","material","material_grade","quantity","unit"]);
+    for (const [key, label] of fields) {
+      if (counts.has(key) || required.has(key)) add(label, counts.get(key) ?? 0, items.length, "بند");
+    }
+    const repeated = [...lines].filter(([, count]) => count > 1).map(([line]) => line);
+    if (repeated.length) notes.push("أرقام بنود متكررة: " + repeated.join("، ") + ". كل صف محفوظ بمصدره.");
+    if (formulas) notes.push(formulas + " قيمة محفوظة كمعادلة من غير نتيجة محسوبة.");
+    if (counts.has("quantity_unspecified")) notes.push("الكمية المكتوبة بنطاق غير محدد تحتاج تأكيد قبل مقارنتها بكمية التصنيع أو كمية التجميع.");
+    notes.push("التغطية محسوبة على كل البنود في الشيت. القيم المرشحة أو غير المؤكدة تفضل بحاجة لمراجعة حتى لو كانت مكتوبة.");
+  } else {
+    const solids = data.solid_geometry;
+    const nodes = data.assembly?.objects ?? [];
+    get("report-scope").textContent = data.source + " · " + solids.length + " جسم صلب";
+    const finite = Number.isFinite;
+    add("الأبعاد الخارجية للأجسام", solids.filter(s => ["X","Y","Z"].every(a => finite(s.model_axis_bounds_mm[a]?.extent))).length, solids.length, "جسم");
+    add("الحجم", solids.filter(s => finite(s.volume_mm3)).length, solids.length, "جسم");
+    add("مساحة السطح", solids.filter(s => finite(s.surface_area_mm2)).length, solids.length, "جسم");
+    add("المركز الحجمي", solids.filter(s => ["X","Y","Z"].every(a => finite(s.model_volume_centroid_mm?.[a]))).length, solids.length, "جسم");
+    add("ارتفاع التشغيل", Number(finite(data.operational_height_mm)), 1, "موديل");
+    if (nodes.length) {
+      add("الموضع والاتجاه", nodes.filter(n => n.model_placement != null).length, nodes.length, "عنصر مستورد");
+      add("بيانات أو مرجع للخامة", nodes.filter(n => ["exposed_by_import","assignment_reference"].includes(n.material?.status)).length, nodes.length, "عنصر مستورد");
+    }
+    const cylindrical = solids.filter(s => s.comparison_facts?.some(f => f.field === "internal_cylindrical_surface_diameter")).length;
+    if (cylindrical) notes.push(cylindrical + " من " + solids.length + " جسم فيه قياس لسطح أسطواني داخلي. ملاءمة القياس لفتحة تثبيت تحتاج تأكيد وظيفة السطح.");
+    notes.push("ارتفاع التشغيل يحتاج تعريف وضع التركيب. اختلاف عدد الأجسام عن عناصر التجميع ممكن يحصل، وكل مؤشر ظاهر مع نطاقه.");
+  }
+  const grid = get("coverage-grid");
+  grid.replaceChildren(...coverage.map(metric => {
+    const {label, present, total, scope} = metric;
+    const percent = 100 * present / total;
+    const card = document.createElement("article");
+    card.className = "coverage-card";
+    const title = document.createElement("h3");
+    title.textContent = label;
+    const value = document.createElement("bdi");
+    value.className = "coverage-pct";
+    value.textContent = numberFormat.format(percent) + "%";
+    const bar = document.createElement("div");
+    bar.className = "coverage-bar";
+    bar.setAttribute("aria-hidden", "true");
+    const fill = document.createElement("span");
+    fill.style.width = percent + "%";
+    bar.append(fill);
+    const caption = document.createElement("small");
+    caption.textContent = "متاح " + present + " من " + total + " " + scope + " · غير متاح " + (total - present);
+    card.append(title, value, bar, caption);
+    return card;
+  }));
+  get("quality-notes").replaceChildren(...notes.map(text => {
+    const item = document.createElement("li");
+    item.textContent = text;
+    return item;
+  }));
+}
+function reportTemplate(data) {
+  const page = document.createElement("article");
+  const header = document.createElement("header");
+  header.className = "report-header";
+  header.append(document.querySelector(".mark svg").cloneNode(true));
+  const title = document.createElement("h1");
+  title.textContent = data.bom ? "تقرير مراجعة قائمة المكوّنات" : "تقرير مراجعة هندسة المحوّل";
+  const source = document.createElement("p");
+  source.textContent = get("report-scope").textContent;
+  header.append(title, source);
+  page.append(header);
+
+  const heading = document.createElement("h2");
+  heading.textContent = "تغطية البيانات";
+  page.append(heading, get("coverage-grid").cloneNode(true), get("quality-notes").cloneNode(true));
+  const detail = document.createElement("h2");
+  detail.textContent = data.bom ? "البنود ومصادرها" : "الأبعاد وقياسات الأجسام";
+  page.append(detail);
+  const table = document.createElement("table");
+  const head = table.createTHead().insertRow();
+  const labels = data.bom ? ["البند / الصف", "البيانات من الملف", "مراجع الخلايا"]
+    : ["النطاق", "X مم", "Y مم", "Z مم", "قياس هندسي مرتبط"];
+  for (const label of labels) {
+    const th = document.createElement("th");
+    th.scope = "col";
+    th.textContent = label;
+    head.append(th);
+  }
+  const body = table.createTBody();
+  const append = values => {
+    const row = body.insertRow();
+    for (const value of values) {
+      const cell = row.insertCell();
+      cell.dir = "auto";
+      cell.textContent = value;
+    }
+  };
+  if (data.bom) {
+    for (const item of data.bom.items) {
+      append([
+        ((item.identifier ?? item.line_number)?.value ?? "بدون كود") + " · صف " + item.row,
+        item.facts.map(f => f.source.header + ": " + (f.value ?? f.raw) + (f.status === "candidate" ? " (مرشح)" : "")).join("\n"),
+        item.facts.map(f => f.source.cell).join(" · ")
+      ]);
+    }
+  } else {
+    append(["الموديل كله", ...["X","Y","Z"].map(a => numberFormat.format(data.axis_extent_mm[a])), "امتدادات محاور الموديل"]);
+    for (const solid of data.solid_geometry) {
+      const cylinder = solid.comparison_facts?.find(f => f.field === "internal_cylindrical_surface_diameter");
+      append(["الجسم " + solid.solid_index,
+        ...["X","Y","Z"].map(a => numberFormat.format(solid.model_axis_bounds_mm[a].extent)),
+        cylinder ? "قطر داخلي " + numberFormat.format(cylinder.value) + " مم · سطح " + cylinder.source.face_index + " · الوظيفة تحتاج تأكيد" : "—"
+      ]);
+    }
+  }
+  const wrap = document.createElement("div");
+  wrap.className = "table-wrap";
+  wrap.append(table);
+  page.append(wrap);
+  return '<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>تقرير مراجعة المحوّلات</title><style>' +
+    'body{margin:0;background:#f4f4f4;color:#222;font:15px/1.55 system-ui,sans-serif}article{max-width:1050px;margin:auto;padding:18px 24px 30px;background:#fff}.report-header{background:#202020;color:#fff;padding:18px 20px;border-block-end:5px solid #d71921;border-radius:8px 8px 0 0}.report-header svg{width:38px;height:38px}.report-header h1{margin:2px 0;font-size:26px}.report-header p{margin:5px 0 0;overflow-wrap:anywhere}h2{margin:20px 0 9px}.coverage-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(165px,100%),1fr));gap:7px}.coverage-card{background:#f7f7f7;padding:8px;border:1px solid #ddd;border-radius:7px;break-inside:avoid}.coverage-card h3{font-size:13px;margin:0}.coverage-card small{display:block;color:#555}.coverage-pct{color:#b31219;font-weight:bold;font-size:20px}.coverage-bar{height:4px;background:#ddd;margin:3px 0}.coverage-bar span{display:block;height:100%;background:#d71921}.quality-notes{font-size:13px}.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:start;vertical-align:top;padding:7px;border-bottom:1px solid #ddd;white-space:pre-wrap;overflow-wrap:anywhere}th{color:#fff;background:#262626}tbody tr:nth-child(even){background:#f6f6f6}@media print{body,article{background:white;margin:0;padding:0}.report-header,th,.coverage-bar span{print-color-adjust:exact}.table-wrap{overflow:visible}thead{display:table-header-group}tr{break-inside:avoid}}' +
+    '</style><body>' + page.outerHTML + '</body></html>';
+}
+get("preview-template").onclick = () => {
+  if (!result) return;
+  get("template-dialog").showModal();
+  const previous = get("template-frame");
+  const frame = previous.cloneNode();
+  frame.srcdoc = reportTemplate(result);
+  previous.replaceWith(frame);
+};
+get("download-template").onclick = () => {
+  if (!result) return;
+  const url = URL.createObjectURL(new Blob([reportTemplate(result)], {type:"text/html;charset=utf-8"}));
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = result.source + "-review.html";
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+};
+get("print-report").onclick = () => window.print();
+
 function renderJson() {
   const mode = get("view").value;
   const data = mode === "full" ? result : mode.startsWith("sheet-") ? result.sheets[Number(mode.slice(6))] : result[mode];
@@ -212,26 +625,44 @@ async function load(url, options, cached) {
   status(cached ? "بنعرض النتيجة المحفوظة…" : "الملف بيتقري…");
   try {
     const response = await fetch(url, options);
+    if (!response.headers.get("content-type")?.includes("application/json")) {
+      throw new Error(response.ok
+        ? "السيرفر رجّع صفحة بدل النتيجة. افتح رابط الواجهة من جديد عشان تتأكد إن الجلسة لسه شغّالة."
+        : "طلب الاستخراج وصل للسيرفر، لكنه رجّع خطأ HTTP " + response.status + ".");
+    }
     const data = await response.json();
     if (!response.ok) throw new Error(data.error || "القراءة ما اكتملتش.");
     display(data, cached);
     status(cached ? "اتعرضت النتيجة المحفوظة." : "اكتمل الاستخراج.");
   } catch (error) {
-    status(error instanceof TypeError || error instanceof SyntaxError ? "تعذّر الاتصال بالقارئ. جرّب تاني." : error.message, true);
+    status(error instanceof SyntaxError ? "الرد وصل ناقص أو بصيغة غير صالحة." :
+      error instanceof TypeError ? "الاتصال بالسيرفر انقطع. اتأكد إن رابط الواجهة شغّال قبل إعادة الرفع." : error.message, true);
   } finally {
     busy = false;
     get("file").disabled = get("sample").disabled = false;
     get("run").disabled = !selectedFile;
   }
 }
-get("form").onsubmit = event => {
-  event.preventDefault();
-  if (!selectedFile) return;
-  load("/api/design?" + new URLSearchParams({filename: selectedFile.name}), {
-    method: "POST", headers: {"Content-Type": "application/octet-stream"}, body: selectedFile
+function runFile(file, mode) {
+  return load("/api/design?" + new URLSearchParams({filename: file.name, mode}), {
+    method: "POST", headers: {"Content-Type": "application/octet-stream"}, body: file
   }, false);
+}
+get("form").onsubmit = async event => {
+  event.preventDefault();
+  if (!selectedFile || busy) return;
+  const file = selectedFile;
+  const mode = /\.csv$/i.test(file.name) || (!get("bom-mode").hidden && get("bom-preview").checked) ? "bom" : "inventory";
+  rememberFile(file, mode);
+  await runFile(file, mode);
 };
-get("sample").onclick = () => load("/trihal-preview.json", {}, true);
+initializeFileTree();
+get("sample").onclick = () => {
+  if (busy) return;
+  activeFileId = null;
+  updateFileTree();
+  load("/trihal-preview.json", {}, true);
+};
 get("copy").onclick = async () => {
   try {
     await navigator.clipboard.writeText(JSON.stringify(result, null, 2));

@@ -130,7 +130,7 @@ class CadViewer {
     const aspect = canvas.width / canvas.height;
     const scale = this.zoom * 0.91;
     gl.viewport(0, 0, canvas.width, canvas.height);
-    gl.clearColor(0.055, 0.13, 0.115, 1);
+    gl.clearColor(0.145, 0.145, 0.145, 1);
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     gl.enable(gl.DEPTH_TEST);
     gl.useProgram(this.program);
@@ -141,12 +141,12 @@ class CadViewer {
     gl.uniform2f(uniforms.angle, this.yaw, this.pitch);
     gl.uniform2f(uniforms.scale, scale / Math.max(1, aspect), scale * Math.min(1, aspect));
     gl.uniform1f(uniforms.radius, this.radius);
-    gl.uniform3f(uniforms.tint, 0.51, 0.69, 0.63);
+    gl.uniform3f(uniforms.tint, 0.67, 0.67, 0.67);
     gl.drawArrays(gl.TRIANGLES, 0, this.count);
     if (this.parts.has(this.highlight)) {
       // Show the selected solid through any covers, while retaining its own depth.
       gl.clear(gl.DEPTH_BUFFER_BIT);
-      gl.uniform3f(uniforms.tint, 1.0, 0.73, 0.27);
+      gl.uniform3f(uniforms.tint, 1.0, 0.23, 0.27);
       gl.drawArrays(gl.TRIANGLES, ...this.parts.get(this.highlight));
     }
   }
@@ -155,6 +155,7 @@ class CadViewer {
 let viewer;
 let activeViewer;
 let selectedSolid;
+let revealSolidRow;
 const numberFormat = new Intl.NumberFormat("en", {maximumFractionDigits: 2});
 
 function showSolid(index) {
@@ -168,10 +169,20 @@ function renderSolidDetails(solid) {
   heading.textContent = "الجسم " + solid.solid_index;
   const list = document.createElement("dl");
   const properties = [
+    ["الامتدادات على محاور الموديل (مم)", Object.entries(solid.model_axis_bounds_mm)
+      .map(([axis, bounds]) => axis + ": " + numberFormat.format(bounds.extent)).join(" · ")],
     ["الحجم", numberFormat.format(solid.volume_mm3) + " مم³"],
     ["مساحة السطح", numberFormat.format(solid.surface_area_mm2) + " مم²"],
     ["المركز الحجمي (مم)", Object.entries(solid.model_volume_centroid_mm).map(([axis, n]) => axis + ": " + numberFormat.format(n)).join(" · ")],
   ];
+  const cylinder = solid.comparison_facts?.find(
+    fact => fact.field === "internal_cylindrical_surface_diameter"
+  );
+  if (cylinder) {
+    properties.push(["أكبر سطح أسطواني داخلي",
+      numberFormat.format(cylinder.value) + " مم · السطح " + cylinder.source.face_index +
+      " · الوظيفة محتاجة تأكيد"]);
+  }
   for (const [label, value] of properties) {
     const key = document.createElement("dt");
     const entry = document.createElement("dd");
@@ -191,6 +202,7 @@ function solidLink(index) {
   button.setAttribute("aria-label", "اعرض الجسم " + index);
   button.onclick = () => {
     const target = get("solid-rows").querySelector('[data-solid-index="' + index + '"] button');
+    revealSolidRow(index);
     target.click();
     target.focus({preventScroll: true});
     target.scrollIntoView({block: "nearest"});
@@ -270,6 +282,23 @@ function renderComparisonDimensions(data) {
       source.textContent = label.includes("عمق") ? "بيتحدد بعد اختيار محورَي الارتفاع والعرض" : "اختار المحور من القائمة";
     }
     card.append(heading, value, source);
+    if (axis) {
+      const link = document.createElement("button");
+      link.type = "button";
+      link.className = "source-link";
+      link.textContent = solid ? "اعرض الجسم في المعاينة" : "اعرض الأجسام اللي بتحدد البُعد";
+      link.onclick = () => {
+        if (solid) {
+          revealSolidRow(solid.solid_index);
+          showSolid(solid.solid_index);
+          get("model-canvas").scrollIntoView({block:"nearest"});
+          return;
+        }
+        get("design-insights").open = true;
+        get("insight-axes").children[["X", "Y", "Z"].indexOf(axis)].scrollIntoView({block:"nearest"});
+      };
+      card.append(document.createElement("br"), link);
+    }
     return card;
   }));
 }
@@ -285,6 +314,7 @@ function renderCad(data, preview) {
   get("height-axis").onchange = get("width-axis").onchange = () => renderComparisonDimensions(data);
   scope.onchange = () => {
     if (scope.value) {
+      revealSolidRow(Number(scope.value));
       get("solid-rows").querySelector('[data-solid-index="' + scope.value + '"] button').click();
       return;
     }
@@ -328,6 +358,35 @@ function renderCad(data, preview) {
     };
     return row;
   }));
+  const search = get("solid-search");
+  search.value = "";
+  const matchedRows = () => {
+    const query = search.value.trim().replace(/[٠-٩]/g, digit => "٠١٢٣٤٥٦٧٨٩".indexOf(digit));
+    return [...rows.rows].filter(row => row.dataset.solidIndex.includes(query));
+  };
+  function displayPage(matches, page) {
+    const size = 10;
+    const visible = new Set(matches.slice(page * size, (page + 1) * size));
+    for (const row of rows.rows) {
+      row.hidden = !visible.has(row);
+    }
+    get("solid-count").textContent = matches.length
+      ? (page * size + 1) + "–" + Math.min((page + 1) * size, matches.length) + " من " + matches.length
+      : "مفيش جسم مطابق للبحث";
+    renderPager("solid-pages", page, matches.length, size, next => displayPage(matches, next));
+  }
+  search.oninput = () => displayPage(matchedRows(), 0);
+  revealSolidRow = index => {
+    let matches = matchedRows();
+    let position = matches.findIndex(row => Number(row.dataset.solidIndex) === index);
+    if (position < 0) {
+      search.value = "";
+      matches = matchedRows();
+      position = matches.findIndex(row => Number(row.dataset.solidIndex) === index);
+    }
+    if (position >= 0) displayPage(matches, Math.floor(position / 10));
+  };
+  search.oninput();
   const nodes = data.assembly?.objects ?? [];
   get("assembly-details").hidden = !nodes.length;
   get("assembly-details").open = false;

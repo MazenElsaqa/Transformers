@@ -17,6 +17,7 @@ PARSERS = {
     ".step": ("cad.py", "--include-solids", "--include-assembly", "--include-preview"),
     ".stp": ("cad.py", "--include-solids", "--include-assembly", "--include-preview"),
     ".xlsx": ("workbook.py",),
+    ".csv": ("workbook.py",),
 }
 SLOT = BoundedSemaphore(1)
 
@@ -45,6 +46,7 @@ class Handler(BaseHTTPRequestHandler):
         files = {
             "/": ("gui.html", "text/html; charset=utf-8", None),
             "/cad-viewer.js": ("cad-viewer.js", "text/javascript; charset=utf-8", None),
+            "/file-tree.js": ("file-tree.js", "text/javascript; charset=utf-8", None),
             "/trihal-preview.json": ("trihal-preview.json", "application/json", None),
             "/trihal-cad-data.json": ("placements.json", "application/json", "trihal-cad-data.json"),
         }
@@ -68,7 +70,7 @@ class Handler(BaseHTTPRequestHandler):
         name = Path(name.replace(chr(92), "/")).name
         suffix = Path(name).suffix.lower()
         if suffix not in PARSERS or len(name.encode()) > 240 or any(ord(c) < 32 for c in name):
-            self.error(415, "اختار ملف STEP أو STP أو XLSX باسم صالح.")
+            self.error(415, "اختار ملف STEP أو STP أو XLSX أو CSV باسم صالح.")
             return
         if self.headers.get_content_type() != "application/octet-stream":
             self.error(415, "ارفع الملف من واجهة المشروع.")
@@ -84,11 +86,12 @@ class Handler(BaseHTTPRequestHandler):
             self.error(503, "فيه ملف بيتقري حاليًا. جرّب تاني بعد ما القراءة تخلص.")
             return
         try:
-            self.extract(name, suffix, size)
+            bom = suffix == ".csv" or (suffix == ".xlsx" and parse_qs(url.query).get("mode") == ["bom"])
+            self.extract(name, suffix, size, bom)
         finally:
             SLOT.release()
 
-    def extract(self, name, suffix, size):
+    def extract(self, name, suffix, size, bom):
         try:
             with tempfile.TemporaryDirectory(prefix="transformer-upload-") as directory:
                 upload = Path(directory) / name
@@ -103,6 +106,8 @@ class Handler(BaseHTTPRequestHandler):
                             self.error(413, "حجم بيانات الشيت بعد فك الضغط أكبر من الحد المتاح.")
                             return
                 script, *args = PARSERS[suffix]
+                if bom:
+                    args.append("--bom-preview")
                 run = subprocess.run(
                     [sys.executable, str(ROOT / script), str(upload), *args],
                     capture_output=True, check=True, timeout=90,
@@ -111,7 +116,18 @@ class Handler(BaseHTTPRequestHandler):
         except subprocess.TimeoutExpired:
             self.error(504, "القراءة أخدت وقت أطول من الحد المتاح.")
             return
-        except (BadZipFile, subprocess.CalledProcessError, ValueError):
+        except subprocess.CalledProcessError as error:
+            messages = {
+                "BOM_ERROR:headers_missing": "مفيش صف عناوين واضح في أول ٤٠ صف. محتاجين عمود زي Part No أو كود الجزء، ومعاه عمود بيانات زي الخامة أو الكمية.",
+                "BOM_ERROR:duplicate_headers": "فيه أعمدة عناوينها بتشير لنفس الحقل. راجع العناوين عشان نعرف أنهي عمود نقرأ.",
+                "BOM_ERROR:multiple_sheets": "لقينا أكتر من شيت BOM محتمل. ارفع نسخة فيها شيت BOM واحد ظاهر.",
+                "BOM_ERROR:items_missing": "لقينا العناوين، لكن مفيش صف فيه كود قطعة، أو وصف مع بيانات زي الخامة أو الكمية. لو القيم معادلات، راجع القيم الأصلية في Excel.",
+                "BOM_ERROR:row_limit": "جدول BOM أكبر من الحد المتاح للقراءة.",
+            }
+            diagnostic = error.stderr.decode(errors="replace").strip()
+            self.error(422, messages.get(diagnostic, "تعذّر قراءة الملف. اتأكد إن محتواه سليم ومطابق لنوعه."))
+            return
+        except (BadZipFile, ValueError):
             self.error(422, "تعذّر قراءة الملف. اتأكد إن محتواه سليم ومطابق لنوعه.")
             return
         except OSError:

@@ -28,6 +28,11 @@ def measure(path, *, include_solids=False, include_assembly=False, include_previ
         result["solid_geometry"] = [
             describe_solid(index, solid) for index, solid in enumerate(solids, start=1)
         ]
+        result["comparison_facts"] = [
+            dict(field="axis_extent_" + axis.lower(), value=value, unit="mm",
+                 scope="model", source={"axis": axis, "method": result["method"]}, status="measured")
+            for axis, value in spans.items()
+        ]
     if include_assembly:
         result["assembly"] = read_assembly(path)
     if include_preview:
@@ -89,8 +94,39 @@ def describe_solid(index, solid):
         },
         "volume_mm3": volume,
         "surface_area_mm2": area,
+        "comparison_facts": solid_comparison_facts(index, solid, axes),
         "model_volume_centroid_mm": centroid,
     }
+
+
+def solid_comparison_facts(index, solid, axes):
+    facts = [
+        dict(field="axis_extent_" + axis.lower(), value=upper - lower, unit="mm",
+             scope="solid", source={"solid_index": index, "axis": axis}, status="measured")
+        for axis, (lower, upper) in axes.items()
+    ]
+    # An inward-facing cylindrical surface is evidence for a candidate feature.
+    # It can belong to a bore, recess or curved wall; its function is unresolved.
+    best = None
+    for face_index, face in enumerate(solid.Faces, 1):
+        cylinder = face.Surface
+        if not isinstance(cylinder, Part.Cylinder):
+            continue
+        point = face.valueAt(face.ParameterRange[0], face.ParameterRange[2])
+        offset = point - cylinder.Center
+        axis = cylinder.Axis
+        radial = offset - axis * offset.dot(axis)
+        if face.normalAt(face.ParameterRange[0], face.ParameterRange[2]).dot(radial) >= 0:
+            continue
+        if best is None or cylinder.Radius > best[0]:
+            best = (cylinder.Radius, face_index)
+    if best is not None:
+        radius, face_index = best
+        facts.append(dict(field="internal_cylindrical_surface_diameter", value=2 * radius,
+                          unit="mm", scope="solid",
+                          source={"solid_index": index, "face_index": face_index},
+                          status="candidate_function_unverified"))
+    return facts
 
 
 def read_material(obj, default_material_uuid):

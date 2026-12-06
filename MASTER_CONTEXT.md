@@ -1,4 +1,31 @@
-# Project 2 · Codex handoff · 6 December 2026 · context v1.1
+# Project 2 · Codex handoff · context v1.2
+
+## Design-data prototype status
+
+The design-data pipeline now has an interactive local review interface. The industrial baseline and the earlier PE1701 evidence demonstration remain below. Treat engineering checks, factory data access and acceptance as pending until confirmed by the responsible engineer.
+
+### Implemented
+
+- **STEP / STP:** `cad.py` uses FreeCAD `Part` for geometry, `Import` for assembly labels and placements, and `MeshPart` for WebGL display meshes. The overview records model-axis extents and solid count. Per-solid results include bounds, volume, surface area and centroid. Assembly object IDs and solid indices have independent provenance. Imported material assignments are recorded when exposed, with FreeCAD's default excluded. Axis choices can display external height, width and depth for the whole model or one solid. Operating orientation and installed configuration require confirmation.
+- **Targeted CAD evidence:** Retain model and solid dimension facts, and the diameter and face index of the largest inward-facing cylindrical surface found on each applicable solid. The role of the surface remains unverified. The viewer highlights the solid, and details retain the face locator. Reviewers can also navigate to the solids that determine an outer boundary. Stable links to manufacturing parts and automatic functional identification remain open.
+- **BOM / parts lists:** `workbook.py` uses `openpyxl` for XLSX and Python's CSV reader for UTF-8 CSV. It finds a supported header, maps aliases, and extracts rows with source locators. CAD body/family IDs, manufacturer part codes, line numbers and reference designators remain distinct. The reader preserves per-parent quantities, total quantity formulas, counts in the CAD model and quantities of unconfirmed scope as separate facts. It records inferred names as candidates. Formula values require a separately available calculation result. The XLSX cell inventory remains available as a separate mode.
+- **Local review UI:** `gui.py`, `gui.html`, `cad-viewer.js` and `file-tree.js` provide uploads, browser-local file storage and reopen/delete controls, searchable paged results, BOM cell-context preview, STEP solid highlighting and coverage reporting. Coverage is counted against the full extracted population for each metric. Reports use the Elsewedy Electric site red (#D71921), neutral backgrounds and a project-specific transformer symbol. The generated HTML report can be previewed and downloaded, the summary printed, and structured results exported as JSON.
+- **Data boundaries:** The approved Trihal and BOM files were used locally for testing. User uploads, test files, generated previews and derived reports are kept out of this commit. The browser file list is local to that browser profile. Releases and compliance decisions remain under authorized human review.
+
+### Verified on development files
+
+- Simplified Trihal STEP: 69 solids, whole-model extents X 1018.40, Y 1901.62 and Z 1638.00 mm. The prototype exposed no material assignment. It measured 37 solids with an inward-facing cylindrical surface. Solid 1 includes a 314.6 mm candidate diameter on face 7. These values describe the imported geometry.
+- Trihal spreadsheets: 69 individual CAD body rows and 24 geometry-family rows. The distinction between a CAD count and a manufacturing quantity is preserved.
+- Six additional XLSX/CSV samples exercised flat and multi-level layouts, distinct quantity scopes and mixed evidence status. EPC9171 extraction recovered all 134 source rows, including four with reference and quantity but no description. Thirty-four rows exposed a part code. Repeated printed line numbers were preserved by source row.
+- Browser checks exercised search and paging, source-cell navigation, STEP highlighting, browser file persistence, template previews, HTML download and responsive layouts. This is development verification on selected files. Factory KPI and engineering accuracy validation remain pending.
+
+### Next decisions
+
+- Agree the next user-selected file and one measurable check. Options include a DXF dimension/tolerance pilot or a STEP feature measurement with an engineer-confirmed component and surface. The construction BOQ was reviewed as a different evidence scope. Its grouped pricing columns and implicit unit column still need dedicated support.
+- Build the separate customer-specification pipeline and versioned comparison rules. Cross-file BOM-to-STEP matching needs shared part identifiers or engineer-confirmed links and revision checks. Preserve missing and ambiguous evidence and retain engineer sign-off.
+- The earlier full-document PE1701 milestone is still a proposal. Discuss its scope and file choice before implementation.
+
+## Earlier prototype handoff (v1.1)
 
 ## Current status and next task
 
