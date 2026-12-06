@@ -29,3 +29,17 @@ PYTHONPATH=/usr/lib/freecad/lib /usr/bin/python3 cad.py sample/trihal.stp
 ```
 
 قارن الناتج مع trihal.json. الامتدادات بالمليمتر على محاور الموديل. تحديد ارتفاع التشغيل يحتاج تأكيد الاتجاه والملحقات.
+
+## واجهة اختبار بيانات التصميم
+
+على لينكس، استخدم مفسّر Python المتوافق مع FreeCAD 1.0 وتأكد إن وحدات `FreeCAD` و`Part` و`Import` و`MeshPart` و`openpyxl` متاحة فيه. عدّل مسار مكتبات FreeCAD حسب التثبيت. الأوامر دي بتثبت تبعية Excel محليًا، وتجهّز نتائج Trihal، وتشغّل الواجهة من مجلد المشروع:
+
+```sh
+python3 -m pip install --target .gui-deps 'openpyxl>=3.1,<4'
+export PYTHONPATH="$PWD/.gui-deps:/usr/lib/freecad/lib${PYTHONPATH:+:$PYTHONPATH}"
+/usr/bin/python3 cad.py sample/trihal.stp --include-solids --include-assembly > placements.json
+/usr/bin/python3 cad.py sample/trihal.stp --include-solids --include-assembly --include-preview > trihal-preview.json
+/usr/bin/python3 gui.py
+```
+
+افتح http://127.0.0.1:3000/. تجهيز نتيجة Trihal اختياري لو هترفع ملفك مباشرة. ارفع STEP أو STP لمعاينة الأجسام وتحديدها من الجدول، أو XLSX لجرد الخلايا والصيغ. المعاينة تحتاج WebGL 2. قسم أبعاد المقارنة يستخدم المحاور اللي تحددها للموديل أو الجسم المختار. اعتماد وضع التشغيل والقياسات الهندسية يحتاج مراجعة المهندس. قارئ DXF، استخراج بنود BOM، وخط مواصفات العميل لسه ضمن الشغل الجاي.

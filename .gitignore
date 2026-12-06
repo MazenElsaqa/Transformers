@@ -3,3 +3,6 @@ __pycache__/
 sample/
 report.*
 trihal.json
+.gui-deps/
+placements.json
+trihal-preview.json

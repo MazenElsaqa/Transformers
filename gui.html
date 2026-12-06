@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مراجعة تصميم المحوّلات</title>
+<style>
+:root{color-scheme:light;--ink:#172522;--muted:#51635e;--green:#155e49;--soft:#e8f3ec;--line:#dae5df;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:#f4f7f4;color:var(--ink);font:16px/1.55 system-ui,sans-serif}button,input,select{font:inherit}button,.action{cursor:pointer}button:disabled{cursor:default;opacity:.52}button:focus-visible,a:focus-visible,select:focus-visible,.upload:focus-within{outline:3px solid #33a981;outline-offset:3px}[hidden]{display:none!important}
+.shell{min-height:100vh;display:grid;grid-template-columns:248px minmax(0,1fr)}aside{background:#102923;color:#eaf4ee;padding:32px 20px}.brand{display:flex;gap:12px;align-items:center;margin:0 4px 42px;font-weight:750}.mark{display:grid;place-items:center;width:38px;height:38px;border:1px solid #6ebda4;border-radius:11px;background:#1a473b;color:#a1eacb}.mark svg{width:23px;height:23px}.nav{display:grid;gap:9px}.nav button{appearance:none;background:transparent;color:#c5d9d2;border:1px solid transparent;text-align:start;padding:13px;border-radius:9px}.nav button[aria-pressed=true]{background:#23473c;border-color:#3a6255;color:#fff}.nav small{display:block;color:#bad1c7;font-size:12px;margin-top:3px}
+main{width:min(1110px,100%);padding:44px 42px;margin-inline:auto}.eyebrow{font-size:13px;font-weight:700;color:var(--green);margin:0 0 10px}h1{font-size:clamp(27px,4vw,42px);line-height:1.2;margin:0;letter-spacing:-.025em}h2{font-size:21px;margin:0}.intro{color:var(--muted);margin:11px 0 28px}.card{border:1px solid var(--line);background:var(--white);border-radius:17px;padding:23px;box-shadow:0 4px 14px #122c2210}.card+.card{margin-top:19px}.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.formats{color:var(--muted);font-size:13px}.upload{position:relative;display:grid;justify-items:center;gap:5px;margin:18px 0 15px;padding:24px 12px;border:1px dashed #91ad9f;border-radius:12px;background:#f7faf7;cursor:pointer;text-align:center;overflow-wrap:anywhere}.upload:hover,.upload.drag{border-color:var(--green);background:var(--soft)}.upload input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}.upload svg{width:31px;height:31px;color:var(--green);margin-bottom:4px}.upload small{color:var(--muted)}.buttons{display:flex;gap:8px;flex-wrap:wrap}.button{display:inline-flex;justify-content:center;align-items:center;background:white;border:1px solid var(--line);border-radius:8px;padding:8px 14px;color:var(--ink);text-decoration:none;font-weight:650}.primary{background:var(--green);border-color:var(--green);color:white}.secondary:hover:not(:disabled){background:var(--soft)}#status{margin:12px 0 0;color:var(--muted);overflow-wrap:anywhere}#status:empty{display:none}#status.error{color:#9d2c27}
+.empty{padding:30px 0 10px;color:var(--muted);text-align:center}.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:8px;margin:17px 0}.metric{background:#eff5f0;border-radius:9px;padding:10px 12px}.metric span{display:block;color:var(--muted);font-size:13px}.metric strong{font-variant-numeric:tabular-nums}.panel{margin-top:13px}select{max-width:100%;background:white;border:1px solid var(--line);border-radius:8px;padding:6px 8px;color:var(--ink)}pre{direction:ltr;text-align:left;background:#112822;color:#deeee5;border-radius:11px;padding:14px;margin:9px 0 0;overflow:auto;max-height:420px;font:13px/1.55 ui-monospace,monospace}.source{font-size:13px;color:var(--muted);overflow-wrap:anywhere;margin:8px 0 0}.note{color:var(--muted);margin:13px 0 0}.code{direction:ltr;display:inline-block}
+@media(max-width:750px){.shell{display:block}aside{padding:15px}.brand{margin:0 0 9px}.nav{grid-template-columns:1fr 1fr}.nav button{padding:8px}main{padding:25px 14px}.card{padding:16px}}
+[hidden]{display:none!important}.overview-title{font-weight:750;margin:15px 0 0}.cad-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:16px;align-items:start;margin:17px 0}.cad-table{max-height:305px;overflow:auto;margin-top:8px;border:1px solid #dbe6e0;border-radius:9px}
+.cad-table table{border-collapse:collapse;width:100%;font-size:13px;text-align:right;white-space:nowrap}.cad-table th,.cad-table td{padding:6px 8px;border-bottom:1px solid #dbe6e0}.cad-table th{position:sticky;top:0;background:#edf4ef;z-index:1}.cad-table tr:hover,.cad-table tr.active{background:#fff0c9}.cad-table tbody tr{cursor:pointer}.cad-table button{border:0;background:none;color:#155e49;font-weight:700;padding:4px 0}
+.preview{position:sticky;top:12px;min-width:0;background:#102923;color:#eaf4ee;border-radius:12px;overflow:hidden}.preview-head,.preview-footer{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:10px 12px}.preview-head strong{overflow-wrap:anywhere}.preview button{border:1px solid #638c7e;border-radius:6px;background:#24463d;color:#fff;padding:4px 9px}.preview canvas{display:block;width:100%;height:clamp(280px,37vw,410px);touch-action:none;cursor:grab;background:#0e211d;border-block:1px solid #345a4d}.preview-footer{font-size:12px;color:#d0e3da;justify-content:start}.preview-footer strong{color:#ffd784}.preview-error{padding:14px;color:#ffe4a0}.selected-solid{margin-top:10px;padding:10px;background:#f1f6f2;border-radius:8px;font-size:13px}.selected-solid dl{display:grid;grid-template-columns:auto 1fr;gap:4px 8px;margin:7px 0 0}.selected-solid dd{margin:0}.cad-details{margin:12px 0}.cad-details summary{cursor:pointer;color:#155e49;font-weight:650}.assembly-names{max-height:170px;overflow:auto;overflow-wrap:anywhere;font-size:13px}
+@media(max-width:980px){.cad-layout{grid-template-columns:1fr}.preview{position:static;grid-row:1}.preview canvas{height:275px}}
+.insights{margin:15px 0;border:1px solid var(--line);border-radius:12px;padding:14px;background:#f7faf7}.insights h3{margin:0;font-size:16px}.insights p{margin:5px 0 10px;color:var(--muted);font-size:13px}.insight-axes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.insight-axis{padding:9px;background:white;border:1px solid var(--line);border-radius:8px;min-width:0}.edge{margin-top:5px;font-size:12px}.body-links{display:flex;gap:4px;flex-wrap:wrap;margin-top:4px}.body-link{background:#e8f3ec;color:var(--green);border:1px solid #c5dfd2;border-radius:6px;padding:2px 7px;font-size:12px}.body-link:hover{background:#cee9d9}.insight-notes{margin:9px 0 0;padding-inline-start:19px;font-size:13px}.insight-notes li+li{margin-top:5px}
+@media(max-width:600px){.insight-axes{grid-template-columns:1fr}}
+.compare-controls{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}.compare-controls label{display:grid;gap:4px;font-size:13px}.compare-value{display:block;margin-top:4px;font-size:18px;font-weight:750;font-variant-numeric:tabular-nums}.compare-axis{color:var(--muted);font-size:12px}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside>
+  <div class="brand"><span class="mark"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 3v18m12-18v18M9 6h6M9 12h6m-6 6h6"/><circle cx="6" cy="6" r="2"/><circle cx="18" cy="18" r="2"/></svg></span> مراجعة المحوّلات</div>
+  <nav class="nav" aria-label="خطوط الاستخراج">
+    <button id="show-design" aria-pressed="true">بيانات التصميم<small dir="ltr">STEP · XLSX</small></button>
+    <button id="show-spec" aria-pressed="false">مواصفات العميل<small>قيد التطوير</small></button>
+  </nav>
+</aside>
+<main>
+  <section id="design">
+    <p class="eyebrow">خط استخراج بيانات التصميم</p>
+    <h1>اختبار ملف تصميم</h1>
+    <p class="intro">ارفع نموذج CAD أو شيت تصميم واعرض البيانات اللي القارئ قدر يطلعها.</p>
+    <form id="form" class="card">
+      <div class="row"><h2>ملف التصميم</h2><span class="formats"><bdi>STEP / STP / XLSX</bdi> · الحد ٣٢ ميجابايت</span></div>
+      <label class="upload" id="drop">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m-4 4 4-4 4 4M4 14v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></svg>
+        <strong id="selection">اختار ملف أو اسحبه هنا</strong>
+        <small id="size">ملف واحد لكل تشغيل</small>
+        <input id="file" type="file" aria-label="اختار ملف التصميم" accept=".step,.stp,.xlsx">
+      </label>
+      <div class="buttons"><button id="run" class="button primary" type="submit" disabled>تشغيل الاستخراج</button><button id="sample" class="button secondary" type="button">عرض نتيجة Trihal المحفوظة</button></div>
+      <p id="status" role="status" aria-live="polite"></p>
+    </form>
+    <section class="card" aria-labelledby="results-title">
+      <div class="row"><h2 id="results-title">ناتج الاستخراج</h2><div class="buttons" id="result-actions" hidden><button id="copy" class="button secondary" type="button">نسخ JSON</button><button id="download" class="button secondary" type="button">تنزيل JSON</button></div></div>
+      <div id="empty" class="empty">النتيجة هتظهر هنا بعد القراءة.</div>
+      <div id="result" hidden>
+        <p id="source" class="source"></p>
+        <p id="overview-label" class="overview-title" hidden>نظرة عامة على الموديل</p>
+        <div id="metrics" class="metrics"></div>
+        <section id="comparison-aspects" class="insights" aria-labelledby="comparison-title" hidden>
+          <h3 id="comparison-title">أبعاد المقارنة</h3>
+          <p>الأبعاد الخارجية حسب وضع الموديل في الملف. حدّد اتجاه الارتفاع والعرض حسب الرسم أو تعريف التركيب.</p>
+          <div class="compare-controls">
+            <label>نطاق القياس <select id="comparison-scope"></select></label>
+            <label>محور الارتفاع <select id="height-axis"><option value="">غير محدد</option><option value="X">X</option><option value="Y">Y</option><option value="Z">Z</option></select></label>
+            <label>محور العرض <select id="width-axis"><option value="">غير محدد</option><option value="X">X</option><option value="Y">Y</option><option value="Z">Z</option></select></label>
+          </div>
+          <div id="comparison-values" class="insight-axes" aria-live="polite"></div>
+        </section>
+        <section id="design-insights" class="insights" aria-labelledby="insights-title" hidden>
+          <h3 id="insights-title">مؤشرات للمراجعة</h3>
+          <p>الأجسام اللي بتحدد حدود الموديل. اختار رقم جسم عشان تشوف مكانه في المعاينة.</p>
+          <div id="insight-axes" class="insight-axes"></div>
+          <ul id="insight-notes" class="insight-notes"></ul>
+        </section>
+        <div id="cad-layout" class="cad-layout" hidden>
+          <div>
+            <h2>الأجسام الصلبة</h2>
+            <div class="cad-table">
+              <table><thead><tr><th scope="col">الجسم</th><th scope="col">X مم</th><th scope="col">Y مم</th><th scope="col">Z مم</th></tr></thead><tbody id="solid-rows"></tbody></table>
+            </div>
+            <div id="solid-details" class="selected-solid" aria-live="polite"></div>
+            <details id="assembly-details" class="cad-details" hidden><summary>عناصر التجميع</summary>
+              <p class="source">الأسماء المستوردة من FreeCAD. أرقام الجدول تخص الأجسام الهندسية.</p>
+              <ul id="assembly-names" class="assembly-names"></ul>
+            </details>
+          </div>
+          <section class="preview" aria-label="معاينة الموديل">
+            <div class="preview-head"><strong id="preview-filename" dir="auto"></strong><div class="buttons"><button id="zoom-in" type="button" aria-label="تكبير">+</button><button id="zoom-out" type="button" aria-label="تصغير">−</button><button id="reset-view" type="button">إعادة ضبط</button></div></div>
+            <canvas id="model-canvas" tabindex="0" aria-label="معاينة ثلاثية الأبعاد. اسحب أو استخدم الأسهم للتدوير."></canvas>
+            <div id="preview-error" class="preview-error" role="status" hidden></div>
+            <div class="preview-footer"><strong id="preview-highlight">الموديل كامل</strong><span>· اسحب للتدوير · التحديد ظاهر حتى للأجسام الداخلية</span></div>
+          </section>
+        </div>
+        <details id="json-details" class="cad-details">
+          <summary>عرض JSON</summary>
+          <label class="panel">عرض <select id="view" aria-label="جزء النتيجة"></select></label>
+          <pre id="json" tabindex="0" aria-label="ناتج JSON"></pre>
+        </details>
+      </div>
+    </section>
+  </section>
+  <section id="spec" hidden>
+    <p class="eyebrow">خط استخراج مواصفات العميل</p>
+    <h1>مواصفات العميل</h1>
+    <p class="intro">واجهة الاختبار هتدعم رفع المواصفات بعد توصيل قارئ المتطلبات.</p>
+    <div class="card"><h2>قيد التطوير</h2><p class="note">الخط ده لسه مفيهوش قارئ متاح للرفع أو تشغيل الاستخراج.</p></div>
+  </section>
+</main>
+</div>
+<script src="/cad-viewer.js"></script>
+<script>
+const get = id => document.getElementById(id);
+let selectedFile = null;
+let result = null;
+let busy = false;
+get("zoom-in").onclick = () => activeViewer?.zoomBy(1.23);
+get("zoom-out").onclick = () => activeViewer?.zoomBy(1 / 1.23);
+get("reset-view").onclick = () => activeViewer?.reset();
+
+function switchPipeline(isDesign) {
+  get("design").hidden = !isDesign;
+  get("spec").hidden = isDesign;
+  get("show-design").setAttribute("aria-pressed", isDesign);
+  get("show-spec").setAttribute("aria-pressed", !isDesign);
+}
+get("show-design").onclick = () => switchPipeline(true);
+get("show-spec").onclick = () => switchPipeline(false);
+
+function status(message, error = false) {
+  get("status").textContent = message;
+  get("status").classList.toggle("error", error);
+}
+function clearResult() {
+  result = null;
+  get("result").hidden = true;
+  get("result-actions").hidden = true;
+  get("empty").hidden = false;
+}
+function selectFile(file) {
+  clearResult();
+  selectedFile = null;
+  status("");
+  if (file && !/\.(stp|step|xlsx)$/i.test(file.name)) {
+    status("اختار ملف STEP أو STP أو XLSX.", true);
+  } else if (file && (!file.size || file.size > 32 * 1024 * 1024)) {
+    status("حجم الملف لازم يكون أكبر من صفر وأقل من أو يساوي ٣٢ ميجابايت.", true);
+  } else {
+    selectedFile = file;
+  }
+  get("selection").textContent = selectedFile?.name ?? "اختار ملف أو اسحبه هنا";
+  get("size").textContent = selectedFile ? (selectedFile.size / 1024 / 1024).toFixed(2) + " MB" : "ملف واحد لكل تشغيل";
+  get("run").disabled = !selectedFile;
+}
+get("file").onchange = event => selectFile(event.target.files[0] ?? null);
+get("drop").ondragover = event => {
+  event.preventDefault();
+  if (!busy) get("drop").classList.add("drag");
+};
+get("drop").ondragleave = () => get("drop").classList.remove("drag");
+get("drop").ondrop = event => {
+  event.preventDefault();
+  get("drop").classList.remove("drag");
+  if (!busy) {
+    get("file").value = "";
+    selectFile(event.dataTransfer.files[0] ?? null);
+  }
+};
+
+function display(data, cached) {
+  const {preview, ...report} = data;
+  data = report;
+  result = data;
+  get("source").textContent = (cached ? "نتيجة محفوظة · " : "الملف · ") + data.source;
+  const measures = data.axis_extent_mm
+    ? [["الأجسام الصلبة", data.solids], ...Object.entries(data.axis_extent_mm).map(([axis, value]) => [axis + " (مم)", value.toFixed(2)])]
+    : [["أوراق العمل", data.sheets.length], ["الخلايا المسجّلة", data.sheets.reduce((count, sheet) => count + sheet.cells.length, 0)]];
+  get("metrics").replaceChildren(...measures.map(([label, value]) => {
+    const metric = document.createElement("div");
+    metric.className = "metric";
+    const key = document.createElement("span");
+    key.textContent = label;
+    const number = document.createElement("strong");
+    number.textContent = value;
+    metric.append(key, number);
+    return metric;
+  }));
+  const options = [new Option("النتيجة الكاملة", "full")];
+  if (data.solid_geometry) options.push(new Option("قياسات الأجسام", "solid_geometry"));
+  if (data.assembly) options.push(new Option("هيكل التجميع", "assembly"));
+  if (data.sheets) data.sheets.forEach((sheet, index) => options.push(new Option(sheet.name, "sheet-" + index)));
+  get("view").replaceChildren(...options);
+  renderJson();
+  get("empty").hidden = true;
+  get("result").hidden = false;
+  get("result-actions").hidden = false;
+  get("cad-layout").hidden = !data.solid_geometry;
+  get("overview-label").hidden = !data.solid_geometry;
+  get("design-insights").hidden = !data.solid_geometry;
+  get("comparison-aspects").hidden = !data.solid_geometry;
+  get("json-details").open = !data.solid_geometry;
+  if (data.solid_geometry) renderCad(data, preview);
+}
+function renderJson() {
+  const mode = get("view").value;
+  const data = mode === "full" ? result : mode.startsWith("sheet-") ? result.sheets[Number(mode.slice(6))] : result[mode];
+  get("json").textContent = JSON.stringify(data, null, 2);
+  get("json").scrollTop = 0;
+}
+get("view").onchange = renderJson;
+
+async function load(url, options, cached) {
+  if (busy) return;
+  busy = true;
+  clearResult();
+  for (const id of ["file", "run", "sample"]) get(id).disabled = true;
+  status(cached ? "بنعرض النتيجة المحفوظة…" : "الملف بيتقري…");
+  try {
+    const response = await fetch(url, options);
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || "القراءة ما اكتملتش.");
+    display(data, cached);
+    status(cached ? "اتعرضت النتيجة المحفوظة." : "اكتمل الاستخراج.");
+  } catch (error) {
+    status(error instanceof TypeError || error instanceof SyntaxError ? "تعذّر الاتصال بالقارئ. جرّب تاني." : error.message, true);
+  } finally {
+    busy = false;
+    get("file").disabled = get("sample").disabled = false;
+    get("run").disabled = !selectedFile;
+  }
+}
+get("form").onsubmit = event => {
+  event.preventDefault();
+  if (!selectedFile) return;
+  load("/api/design?" + new URLSearchParams({filename: selectedFile.name}), {
+    method: "POST", headers: {"Content-Type": "application/octet-stream"}, body: selectedFile
+  }, false);
+};
+get("sample").onclick = () => load("/trihal-preview.json", {}, true);
+get("copy").onclick = async () => {
+  try {
+    await navigator.clipboard.writeText(JSON.stringify(result, null, 2));
+    status("تم نسخ النتيجة الكاملة.");
+  } catch {
+    status("تعذّر النسخ. تقدر تنزّل ملف JSON.", true);
+  }
+};
+get("download").onclick = () => {
+  const url = URL.createObjectURL(new Blob([JSON.stringify(result, null, 2)], {type: "application/json"}));
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = result.source + ".json";
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+};
+</script>
+</body>
+</html>
