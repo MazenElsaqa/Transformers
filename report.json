@@ -1,0 +1,39 @@
+{
+  "case": "PE1701",
+  "rule": "demo.oil_level_gauge.presence.v1",
+  "approved_rule": false,
+  "requirement": {
+    "source": "response.pdf",
+    "original_page": 16,
+    "question": 41,
+    "method": "OCR",
+    "sentences": [
+      "Our transformers will be equipped with oil level gauges to provide leak detection."
+    ]
+  },
+  "evidence": [
+    {
+      "source": "bom.png",
+      "drawing": "3545-A001",
+      "original_page": 31,
+      "method": "grid OCR",
+      "row": 7,
+      "item": "21",
+      "qty": "1",
+      "raw_ocr": "OIL LEVEL GAUGE (RTO Ob 2A)",
+      "bbox_px": [
+        12,
+        343,
+        677,
+        377
+      ]
+    }
+  ],
+  "sha256": {
+    "sample/response.pdf": "bedf97c0629dc61ab640e2690aa320f41b6d9c1f9e65a9f9c7726f7b6938b754",
+    "sample/bom.png": "68fc2ec6a921826fd314262f224848e5d57283c25e2cd78ad0608be42e6ff0a6"
+  },
+  "candidate": "presence_supported",
+  "status": "Needs Review",
+  "engineer_approval": null
+}

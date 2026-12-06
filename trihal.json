@@ -1,0 +1,14 @@
+{
+  "source": "trihal.stp",
+  "sha256": "de8ed2b0d4c4e655b1dcc022060a057a22c763ed1fa53dcd5ecbccc721a8eacc",
+  "reader": "FreeCAD 1.0.0",
+  "method": "optimalBoundingBox(False)",
+  "solids": 69,
+  "axis_extent_mm": {
+    "X": 1018.4,
+    "Y": 1901.62,
+    "Z": 1638.0000002
+  },
+  "operational_height_mm": null,
+  "material": null
+}
