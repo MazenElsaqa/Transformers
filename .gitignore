@@ -6,3 +6,6 @@ trihal.json
 .gui-deps/
 placements.json
 trihal-preview.json
+.pdf-deps/
+.review-deps/
+.xde-deps/

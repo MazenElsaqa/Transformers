@@ -88,6 +88,11 @@ def describe_solid(index, solid):
     return {
         # The index is local to this import, not a STEP assembly or part ID.
         "solid_index": index,
+        "face_count": len(solid.Faces),
+        "planar_faces": [
+            {"face_index": face_index, "area_mm2": face.Area}
+            for face_index, face in enumerate(solid.Faces, 1) if isinstance(face.Surface, Part.Plane)
+        ],
         "model_axis_bounds_mm": {
             axis: {"min": lower, "max": upper, "extent": upper - lower}
             for axis, (lower, upper) in axes.items()
@@ -208,6 +213,67 @@ def read_assembly(path):
         FreeCAD.closeDocument(document.Name)
 
 
+def find_thickness_witness(solid, first, second):
+    if not isinstance(first.Surface, Part.Plane) or not isinstance(second.Surface, Part.Plane):
+        raise ValueError("thickness_planes_required")
+    au, _, av, _ = first.ParameterRange
+    bu, _, bv, _ = second.ParameterRange
+    normal = first.normalAt(au, av)
+    if normal.dot(second.normalAt(bu, bv)) > -0.999999:
+        raise ValueError("thickness_planes_required")
+    offset = (second.CenterOfMass - first.CenterOfMass).dot(normal)
+    if offset >= -1e-6:
+        raise ValueError("thickness_no_witness")
+    tolerance = 1e-5
+    for face, sign in ((first, 1), (second, -1)):
+        u0, u1, v0, v1 = face.ParameterRange
+        samples = [face.CenterOfMass]
+        for u in (0.5, 0.25, 0.75):
+            for v in (0.5, 0.25, 0.75):
+                samples.append(face.valueAt(u0 + (u1 - u0) * u, v0 + (v1 - v0) * v))
+        for point in samples:
+            other = second if face is first else first
+            end = point + normal * (sign * offset)
+            if (face.distToShape(Part.Vertex(point))[0] > tolerance or
+                    other.distToShape(Part.Vertex(end))[0] > tolerance):
+                continue
+            if all(solid.isInside(point + (end - point) * fraction, tolerance, False)
+                   for fraction in (0.25, 0.5, 0.75)):
+                return abs(offset), (point, end) if sign == 1 else (end, point)
+    raise ValueError("thickness_no_witness")
+
+
+def measure_clearance(path, references, *, thickness=False):
+    """Measure two source faces and return witness points in model coordinates."""
+    if len(references) != 4 or references[:2] == references[2:]:
+        raise ValueError("Select two different faces")
+    solids = Part.read(str(path.resolve())).Solids
+    if thickness and references[0] != references[2]:
+        raise ValueError("thickness_same_solid")
+    faces = []
+    for solid_index, face_index in (references[:2], references[2:]):
+        if not 1 <= solid_index <= len(solids):
+            raise ValueError("Selected solid does not exist")
+        candidates = solids[solid_index - 1].Faces
+        if not 1 <= face_index <= len(candidates):
+            raise ValueError("Selected face does not exist")
+        faces.append(candidates[face_index - 1])
+    if thickness:
+        distance, witness = find_thickness_witness(solids[references[0] - 1], *faces)
+        pairs = [witness]
+    else:
+        distance, pairs, _ = faces[0].distToShape(faces[1])
+    if not pairs or not math.isfinite(distance):
+        raise ValueError("Clearance could not be measured")
+    return {"source": path.name, "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+            ("thickness" if thickness else "clearance"): {"distance_mm": distance,
+                          "points_mm": [[point.x, point.y, point.z] for point in pairs[0]],
+                          "faces": [{"solid_index": s, "face_index": f}
+                                    for s, f in (references[:2], references[2:])],
+                          "method": "opposing planar faces with interior witness" if thickness else "Part.TopoShape.distToShape",
+                          "status": "thickness_candidate" if thickness else "geometric_distance_only"}}
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Measure solid geometry in CAD model axes.")
     parser.add_argument("path", type=Path)
@@ -217,7 +283,16 @@ if __name__ == "__main__":
                         help="Include the imported hierarchy, labels, and model placements.")
     parser.add_argument("--include-preview", action="store_true",
                         help="Include display meshes for the imported solids.")
+    parser.add_argument("--clearance", nargs=4, type=int, metavar=("SOLID_A", "FACE_A", "SOLID_B", "FACE_B"))
+    parser.add_argument("--thickness", nargs=4, type=int, metavar=("SOLID_A", "FACE_A", "SOLID_B", "FACE_B"))
     args = parser.parse_args()
-    result = measure(args.path, include_solids=args.include_solids,
-                     include_assembly=args.include_assembly, include_preview=args.include_preview)
+    if args.thickness or args.clearance:
+        try:
+            result = measure_clearance(args.path, args.thickness or args.clearance,
+                                       thickness=args.thickness is not None)
+        except ValueError as error:
+            raise SystemExit(f"CAD_ERROR:{error}")
+    else:
+        result = measure(args.path, include_solids=args.include_solids,
+                         include_assembly=args.include_assembly, include_preview=args.include_preview)
     print(json.dumps(result, indent=2))

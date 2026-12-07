@@ -1,4 +1,11 @@
-# Project 2 · Codex handoff · context v1.2
+# Project 2 · Codex handoff · context v1.3
+
+## Recent design-data updates
+
+- Manual BOM mapping supports sheet and header-row selection, RapidFuzz suggestions, and browser-local mapping profiles. Cached Excel quantities and independent hierarchy roll-ups remain separate. The TMG-400 radiator-tube line returned 84 by both paths.
+- STEP and solid IGES support source-face clearance and candidate thickness with witness points. The browser viewer supports inspection, hover highlighting, approximate point measurement, connection markers, individual deletion and undo. STEP XDE can expose declared materials and display colors through an optional isolated OCP interpreter.
+- DXF and DWG support linked 2D drawing previews, drawing dimensions, tolerances, relevant notes and entity inventories. DWG uses GNU LibreDWG and a converted DXF representation for drawing references. Tests used synthetic DXF/DWG drawings, including AC1015. Proprietary entities and additional DWG versions remain to be validated.
+- Spreadsheet previews and source-cell references remain available. Reports can be previewed and downloaded as PDF. HTML download was retired. Test uploads and derived reports stay local.
 
 ## Design-data prototype status
 

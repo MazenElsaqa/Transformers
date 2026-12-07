@@ -35,7 +35,7 @@ PYTHONPATH=/usr/lib/freecad/lib /usr/bin/python3 cad.py sample/trihal.stp
 على لينكس، استخدم مفسّر Python المتوافق مع FreeCAD 1.0 وتأكد إن وحدات `FreeCAD` و`Part` و`Import` و`MeshPart` و`openpyxl` متاحة فيه. عدّل مسار مكتبات FreeCAD حسب التثبيت. الأوامر دي بتثبت تبعية Excel محليًا، وتجهّز نتائج Trihal، وتشغّل الواجهة من مجلد المشروع:
 
 ```sh
-python3 -m pip install --target .gui-deps 'openpyxl>=3.1,<4'
+python3 -m pip --python /usr/bin/python3 install --target .gui-deps -r requirements-review.txt -r requirements-pdf.txt
 export PYTHONPATH="$PWD/.gui-deps:/usr/lib/freecad/lib${PYTHONPATH:+:$PYTHONPATH}"
 /usr/bin/python3 cad.py sample/trihal.stp --include-solids --include-assembly > placements.json
 /usr/bin/python3 cad.py sample/trihal.stp --include-solids --include-assembly --include-preview > trihal-preview.json
@@ -46,5 +46,13 @@ export PYTHONPATH="$PWD/.gui-deps:/usr/lib/freecad/lib${PYTHONPATH:+:$PYTHONPATH
 
 - ارفع STEP أو STP لمعاينة الأجسام وتحديدها من الجدول. المعاينة تحتاج WebGL 2. حدّد محاور الارتفاع والعرض لما تكون معروفة من تعريف التركيب.
 - ارفع XLSX أو CSV لاستخراج بنود BOM. في XLSX تقدر تلغي اختيار استخراج BOM عشان تعرض جرد الخلايا. افتح تفاصيل البند واضغط على عنوان الخلية لمعاينة موضعها في صف المصدر.
-- استخدم شريط الملفات لإعادة فتح الملفات أو حذف نسختها المحفوظة في المتصفح. التقرير في آخر النتيجة فيه تغطية البيانات، ومعاينة القالب، وتنزيل HTML أو JSON.
-- قارئ DXF وخط مواصفات العميل والمقارنة الهندسية بين المصادر لسه قيد التطوير. اعتماد وضع التشغيل والقياسات يحتاج مراجعة المهندس.
+- استخدم شريط الملفات لإعادة فتح الملفات أو حذف نسختها المحفوظة في المتصفح. التقرير في آخر النتيجة فيه تغطية البيانات، ومعاينة القالب، وتنزيل PDF أو JSON.
+- خط مواصفات العميل والمقارنة الهندسية بين المصادر لسه قيد التطوير. اعتماد وضع التشغيل والقياسات يحتاج مراجعة المهندس.
+
+
+### الصيغ والخصائص الإضافية
+
+- `DXF` يشتغل عبر ezdxf. دعم `DWG` يحتاج GNU LibreDWG ووجود الأمر `dwgread` في `PATH` عند تشغيل الخادم. اختبرنا التحويل والمعاينة على رسم تجريبي AC1015 باستخدام LibreDWG 0.15. مراجع المعاينة لـDWG جاية من التمثيل المحوّل.
+- `IGES` يدعم الأجسام الصلبة. قياس السُمك في STEP وIGES يحتاج وجهين مستويين متقابلين من نفس الجسم. قياس النقطتين في المعاينة تقريبي.
+- لقراءة تعيينات الألوان والخامات في STEP عبر OCP، ثبّت `requirements-xde.txt` في بيئة Python منفصلة وعيّن `CAD_XDE_PYTHON` لمفسّرها. لو التثبيت في مجلد تبعيات استخدم `CAD_XDE_PYTHONPATH`. تقدر كمان تشغّل `step_xde.py` بنفس المفسّر.
+- تنزيل PDF يحتاج مكتبات النظام المطلوبة لـWeasyPrint، بما فيها Pango وخطوط تدعم العربية.

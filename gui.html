@@ -24,9 +24,12 @@ main{width:min(1110px,100%);padding:44px 42px;margin-inline:auto}.eyebrow{font-s
 
 .paged-table{max-height:none;overflow:visible}.paged-table table{min-width:0;table-layout:fixed;white-space:normal}.paged-table th{position:static;background:#262626;color:#fff}.paged-table th:first-child{border-start-start-radius:8px}.paged-table th:last-child{border-start-end-radius:8px}.paged-table td{overflow-wrap:anywhere}.paged-table tr:nth-child(even):not(.active){background:#f8f8f8}.paged-table tr:last-child td{border-bottom:0}.paged-table td button{text-align:start}.paged-table tr.active td:first-child{border-inline-start:3px solid var(--accent)}.page-nav{display:flex;align-items:center;justify-content:center;gap:10px;margin:12px 0}.page-nav .button{padding:4px 10px;font-size:13px}.page-nav span{font-size:13px;color:var(--muted)}.quality-report{margin-top:22px;padding-top:17px;border-top:2px solid #292929}.coverage-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:9px;margin:12px 0}.coverage-card{border:1px solid var(--line);border-radius:9px;padding:10px 12px;background:#fff;break-inside:avoid}.coverage-card h3{font-size:14px;margin:0}.coverage-pct{font-size:22px;font-weight:750;font-variant-numeric:tabular-nums}.coverage-bar{height:5px;background:#e8e8e8;border-radius:8px;margin:5px 0;overflow:hidden}.coverage-bar span{display:block;background:var(--accent);height:100%}.coverage-card small{color:var(--muted);display:block}.quality-notes{padding-inline-start:19px;color:var(--muted);font-size:13px}
 @media(max-width:700px){.bom-list{border:0}.bom-list table,.bom-list tbody,.bom-list tr{display:block}.bom-list thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.bom-list tr{border:1px solid var(--line);border-radius:9px;margin:8px 0;padding:4px 9px}.bom-list td{display:grid;grid-template-columns:minmax(65px,.5fr) minmax(0,1fr);gap:7px;padding:5px 2px;border:0}.bom-list td::before{content:attr(data-label);font-weight:700;color:var(--muted)}.bom-list td>div{grid-column:2}.bom-list td.empty-cell{display:none}}
-@media print{aside,#design>p,#design>h1,#form,#results-title,#result-actions,#source,#overview-label,#metrics,#bom-result,#comparison-aspects,#design-insights,#cad-layout,#json-details,#print-report{display:none!important}.shell{display:block}main{padding:0;width:auto}.card{border:0;padding:0;box-shadow:none}.quality-report{margin:0}.coverage-card{border-color:#999}.coverage-bar span{print-color-adjust:exact}}
 .source-link{background:none;border:0;color:var(--accent);text-decoration:underline;padding:2px 0;text-align:start;font-size:13px}.review-dialog{border:1px solid var(--line);border-radius:13px;padding:0;width:min(930px,94vw);max-height:90vh;color:var(--ink);background:#fff}.review-dialog::backdrop{background:#15151599}.dialog-head{padding:12px 15px;border-bottom:3px solid var(--accent);background:#202020;color:white}.dialog-head h2{font-size:18px}.dialog-body{padding:14px;overflow:auto}.sheet-preview{overflow:auto;margin-top:10px}.sheet-preview table{border-collapse:collapse;width:100%;direction:ltr;text-align:left;font-size:13px}.sheet-preview th,.sheet-preview td{border:1px solid #d8d8d8;padding:7px;min-width:85px;white-space:pre-wrap;overflow-wrap:anywhere}.sheet-preview th{background:#eee}.sheet-preview .cell-target{background:#fff0f0;box-shadow:inset 0 0 0 2px var(--accent);font-weight:700}.template-frame{display:block;width:100%;height:min(67vh,680px);border:0}
 @media print{.review-dialog{display:none!important}}
+.pick-toolbar{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 9px}.pick-toolbar button[aria-pressed=true]{background:#ae1721;border-color:#f7949a}.preview canvas[data-tool=measure],.preview canvas[data-tool=mark]{cursor:crosshair}.preview canvas:active{cursor:grabbing}.preview-message{margin:0;padding:0 12px 8px;color:#fff;font-size:13px}.preview-message:empty{display:none}.point-list{margin:0 12px 10px;font-size:12px;color:#ffb1be}.point-list button{display:block;margin-top:4px;max-width:100%;text-align:start}
+.pick-toolbar button{display:grid;place-items:center;width:40px;height:40px;padding:0}.pick-toolbar svg{width:21px;height:21px}.pick-toolbar button:hover:not(:disabled):not([aria-pressed=true]){background:#494949}.pick-toolbar #clear-picks{margin-inline-start:auto}.preview canvas[data-tool=object]{cursor:pointer}
+.point-entry{display:flex;align-items:center;gap:5px}.point-entry button:last-child{min-width:27px;text-align:center;color:#ffb1be;font-size:15px;line-height:1;padding:5px}
+.drawing-stage{background:#fff;border:1px solid var(--line);border-radius:9px;min-height:150px;overflow:hidden;touch-action:none;cursor:grab}.drawing-stage:active{cursor:grabbing}.drawing-stage svg{width:100%;height:clamp(240px,43vw,520px);display:block}.drawing-stage .drawing-hot{filter:drop-shadow(0 0 2px #ff2929);stroke:#d71921!important;stroke-width:3px!important;vector-effect:non-scaling-stroke}.drawing-selection{overflow-wrap:anywhere;min-height:24px}.drawing-totals{overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -49,6 +52,7 @@ main{width:min(1110px,100%);padding:44px 42px;margin-inline:auto}.eyebrow{font-s
     <button id="add-file" class="tree-add" type="button">＋ إضافة ملف</button>
     <details open class="tree-folder"><summary>المشروع</summary>
       <details open class="tree-folder"><summary>STEP</summary><div id="step-files"></div></details>
+      <details open class="tree-folder"><summary>DXF / DWG</summary><div id="dxf-files"></div></details>
       <details open class="tree-folder"><summary>Excel</summary><div id="excel-files"></div></details>
     </details>
     <small id="file-tree-status" role="status"></small>
@@ -60,19 +64,26 @@ main{width:min(1110px,100%);padding:44px 42px;margin-inline:auto}.eyebrow{font-s
     <h1>اختبار ملف تصميم</h1>
     <p class="intro">ارفع نموذج CAD أو شيت تصميم واعرض البيانات اللي القارئ قدر يطلعها.</p>
     <form id="form" class="card">
-      <div class="row"><h2>ملف التصميم</h2><span class="formats"><bdi>STEP / STP / XLSX / CSV</bdi> · الحد ٣٢ ميجابايت</span></div>
+      <div class="row"><h2>ملف التصميم</h2><span class="formats"><bdi>STEP / IGES / XLSX / CSV / DXF / DWG</bdi> · الحد ٣٢ ميجابايت</span></div>
       <label class="upload" id="drop">
         <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m-4 4 4-4 4 4M4 14v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></svg>
         <strong id="selection">اختار ملف أو اسحبه هنا</strong>
         <small id="size">ملف واحد لكل تشغيل</small>
-        <input id="file" type="file" aria-label="اختار ملف التصميم" accept=".step,.stp,.xlsx,.csv">
+        <input id="file" type="file" aria-label="اختار ملف التصميم" accept=".step,.stp,.igs,.iges,.xlsx,.csv,.dxf,.dwg">
       </label>
       <div class="buttons"><button id="run" class="button primary" type="submit" disabled>تشغيل الاستخراج</button><button id="sample" class="button secondary" type="button">عرض نتيجة Trihal المحفوظة</button></div>
-      <p id="bom-mode" hidden><label><input id="bom-preview" type="checkbox" checked> استخراج بنود BOM</label></p>
+      <p id="bom-mode" hidden><label><input id="bom-preview" type="checkbox" checked> استخراج بنود BOM</label>
+        <button id="map-bom" type="button" class="button secondary">اختيار الشيت وربط الأعمدة</button></p>
+      <section id="bom-mapping-panel" class="insights" hidden>
+        <h3>ربط أعمدة BOM</h3>
+        <div class="compare-controls"><label>الشيت <select id="mapping-sheet"></select></label><label>صف العناوين <select id="mapping-row"></select></label></div>
+        <div id="mapping-columns" class="compare-controls"></div>
+        <div class="buttons"><button id="apply-mapping" type="button" class="button primary">استخراج بالربط ده</button><button id="close-mapping" type="button" class="button secondary">إغلاق</button></div>
+      </section>
       <p id="status" role="status" aria-live="polite"></p>
     </form>
     <section class="card" aria-labelledby="results-title">
-      <div class="row"><h2 id="results-title">ناتج الاستخراج</h2><div class="buttons" id="result-actions" hidden><button id="copy" class="button secondary" type="button">نسخ JSON</button><button id="download" class="button secondary" type="button">تنزيل JSON</button></div></div>
+      <div class="row"><h2 id="results-title">ناتج الاستخراج</h2><div class="buttons" id="result-actions" hidden><button id="preview-sheet" class="button secondary" type="button" hidden>معاينة الجدول</button><button id="copy" class="button secondary" type="button">نسخ JSON</button><button id="download" class="button secondary" type="button">تنزيل JSON</button></div></div>
       <div id="empty" class="empty">النتيجة هتظهر هنا بعد القراءة.</div>
       <div id="result" hidden>
         <p id="source" class="source"></p>
@@ -87,6 +98,26 @@ main{width:min(1110px,100%);padding:44px 42px;margin-inline:auto}.eyebrow{font-s
           <div class="cad-table bom-list paged-table" aria-label="جدول بنود BOM"><table><thead id="bom-head"></thead><tbody id="bom-fields"></tbody></table></div>
           <nav id="bom-pages" class="page-nav" aria-label="صفحات بنود BOM"></nav>
           <div id="bom-detail" class="bom-detail" hidden></div>
+        </section>
+        <section id="dxf-result" class="insights" hidden><h3 id="drawing-title">أبعاد الرسم</h3>
+          <section id="drawing-panel" hidden>
+            <div class="compare-controls"><label>التخطيط <select id="drawing-layout"></select></label>
+              <button id="drawing-in" type="button" class="button secondary" aria-label="تكبير الرسم">+</button>
+              <button id="drawing-out" type="button" class="button secondary" aria-label="تصغير الرسم">−</button>
+              <button id="drawing-fit" type="button" class="button secondary">احتواء الرسم</button></div>
+            <div id="drawing-canvas" class="drawing-stage"></div>
+            <p id="drawing-selection" class="source drawing-selection" role="status"></p>
+            <p class="source">اسحب للتحريك، أو اضغط على عنصر في الرسم أو على مرجعه في النتائج.</p>
+          </section>
+          <p id="dxf-note"></p>
+          <div class="cad-table paged-table"><table><thead><tr><th>مرجع العنصر</th><th>القياس الهندسي</th><th>النص البديل</th><th>التفاوت / الحدود</th><th>لون العرض</th></tr></thead><tbody id="dxf-rows"></tbody></table></div>
+          <nav id="dxf-pages" class="page-nav" aria-label="صفحات أبعاد DXF"></nav>
+          <h3>ملاحظات الخامة والسُمك والتشطيب</h3>
+          <ul id="dxf-annotations" class="insight-notes"></ul>
+          <details class="cad-details"><summary>الدوائر والطبقات والتجميعات</summary>
+            <p id="drawing-inventory" class="source drawing-totals"></p>
+            <ul id="drawing-circles" class="insight-notes"></ul>
+          </details>
         </section>
         <section id="comparison-aspects" class="insights" aria-labelledby="comparison-title" hidden>
           <h3 id="comparison-title">أبعاد المقارنة</h3>
@@ -107,6 +138,19 @@ main{width:min(1110px,100%);padding:44px 42px;margin-inline:auto}.eyebrow{font-s
               <table><thead><tr><th scope="col">الجسم</th><th scope="col">X مم</th><th scope="col">Y مم</th><th scope="col">Z مم</th></tr></thead><tbody id="solid-rows"></tbody></table>
             </div>
             <nav id="solid-pages" class="page-nav" aria-label="صفحات الأجسام"></nav>
+            <details id="clearance-panel" class="cad-details subtle-details">
+              <summary>قياس الخلوص أو السُمك</summary>
+              <p class="source">حدّد رقم الجسم والسطح من نفس استيراد الملف.</p>
+              <div class="compare-controls">
+                <label>نوع القياس <select id="face-measure-mode"><option value="clearance">أقصر مسافة</option><option value="thickness">سُمك بين وجهين من نفس الجسم</option></select></label>
+                <label>الجسم الأول <select id="clearance-a"></select></label>
+                <label>السطح الأول <input id="clearance-face-a" type="number" min="1" value="1"></label>
+                <label>الجسم التاني <select id="clearance-b"></select></label>
+                <label>السطح التاني <input id="clearance-face-b" type="number" min="1" value="1"></label>
+              </div>
+              <button id="run-clearance" type="button" class="button secondary">احسب القياس</button>
+              <p id="clearance-value" role="status"></p>
+            </details>
             <div id="solid-details" class="selected-solid" aria-live="polite"></div>
             <details id="assembly-details" class="cad-details" hidden><summary>عناصر التجميع</summary>
               <p class="source">الأسماء المستوردة من FreeCAD. أرقام الجدول تخص الأجسام الهندسية.</p>
@@ -115,9 +159,28 @@ main{width:min(1110px,100%);padding:44px 42px;margin-inline:auto}.eyebrow{font-s
           </div>
           <section class="preview" aria-label="معاينة الموديل">
             <div class="preview-head"><strong id="preview-filename" dir="auto"></strong><div class="buttons"><button id="zoom-in" type="button" aria-label="تكبير">+</button><button id="zoom-out" type="button" aria-label="تصغير">−</button><button id="reset-view" type="button">إعادة ضبط</button></div></div>
-            <canvas id="model-canvas" tabindex="0" aria-label="معاينة ثلاثية الأبعاد. اسحب أو استخدم الأسهم للتدوير."></canvas>
+            <div class="pick-toolbar" role="group" aria-label="أدوات المعاينة">
+              <button id="pick-hand" type="button" aria-pressed="false" aria-label="تحريك المعاينة" title="تحريك المعاينة">
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 12V6a1.5 1.5 0 0 1 3 0v5-7a1.5 1.5 0 0 1 3 0v7-6a1.5 1.5 0 0 1 3 0v7-4a1.5 1.5 0 0 1 3 0v6c0 4-2.5 6.5-6 6.5h-1.5c-2.1 0-3.5-.8-4.8-2.6L4 13.5a1.5 1.5 0 0 1 2.3-1.9L8 14"/></svg>
+              </button>
+              <button id="pick-measure" type="button" aria-pressed="false" aria-label="قياس نقطتين" title="قياس نقطتين">
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v5h3v5H9a5 5 0 0 1-5-5V9Z"/><circle cx="10.5" cy="10.5" r="2.5"/><path d="M12 16v3m3-2v2m3-3v3"/></svg>
+              </button>
+              <button id="pick-mark" type="button" aria-pressed="false" aria-label="تعليم نقطة ربط" title="تعليم نقطة ربط">
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 16-1 5 5-1L20 8a2.8 2.8 0 0 0-4-4L4 16Zm10-10 4 4M4 16l4 4"/></svg>
+              </button>
+              <button id="pick-object" type="button" aria-pressed="true" aria-label="فحص جسم" title="فحص جسم">
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m5 3 14 10-6 .8-2.7 5.6L5 3Z"/><path d="m14.5 16 3 4"/></svg>
+              </button>
+              <button id="clear-picks" type="button" aria-label="مسح العلامات" title="مسح العلامات">
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3m3 0-1 13H7L6 7m4 4v5m4-5v5"/></svg>
+              </button>
+            </div>
+            <canvas id="model-canvas" tabindex="0" aria-label="معاينة ثلاثية الأبعاد. اضغط للاختيار أو اسحب للتدوير."></canvas>
             <div id="preview-error" class="preview-error" role="status" hidden></div>
             <div class="preview-footer"><strong id="preview-highlight">الموديل كامل</strong><span>· اسحب للتدوير · التحديد ظاهر حتى للأجسام الداخلية</span></div>
+            <p id="pick-status" class="preview-message" role="status"></p>
+            <div id="connection-points" class="point-list"></div>
           </section>
         </div>
         <details id="design-insights" class="insights subtle-details" hidden>
@@ -126,9 +189,14 @@ main{width:min(1110px,100%);padding:44px 42px;margin-inline:auto}.eyebrow{font-s
           <div id="insight-axes" class="insight-axes"></div>
           <ul id="insight-notes" class="insight-notes"></ul>
         </details>
+        <section id="step-properties" class="insights" hidden>
+          <div class="row"><h3>الخامات وألوان العرض المصرّح بيها في STEP</h3><button id="read-step-properties" type="button" class="button secondary">اقرأ الخصائص</button></div>
+          <p id="step-properties-status" role="status"></p>
+          <ul id="step-properties-list" class="insight-notes"></ul>
+        </section>
         <section id="quality-report" class="quality-report" hidden>
-          <div class="row"><h2>تقرير تغطية البيانات</h2><div class="buttons"><button id="preview-template" class="button primary" type="button">معاينة القالب</button><button id="download-template" class="button secondary" type="button">تنزيل التقرير HTML</button><button id="print-report" class="button secondary" type="button">طباعة الملخص / PDF</button></div></div>
-          <p id="report-scope" class="source"></p>
+          <div class="row"><h2>تقرير تغطية البيانات</h2><div class="buttons"><button id="preview-template" class="button primary" type="button">معاينة القالب</button><button id="download-template" class="button secondary" type="button">تنزيل PDF</button></div></div>
+          <p id="report-scope" class="source"></p><p id="report-download-status" class="source" role="status"></p>
           <div id="coverage-grid" class="coverage-grid"></div>
           <ul id="quality-notes" class="quality-notes"></ul>
         </section>
@@ -148,6 +216,13 @@ main{width:min(1110px,100%);padding:44px 42px;margin-inline:auto}.eyebrow{font-s
   </section>
 </main>
 </div>
+<dialog id="workbook-dialog" class="review-dialog">
+  <div class="dialog-head row"><h2>معاينة الجدول</h2><form method="dialog"><button class="button">إغلاق</button></form></div>
+  <div class="dialog-body"><label>الشيت <select id="sheet-picker"></select></label>
+    <p id="sheet-scope" class="source"></p><div id="sheet-grid" class="sheet-preview"></div>
+    <nav id="sheet-pages" class="page-nav" aria-label="صفحات الشيت"></nav>
+  </div>
+</dialog>
 <dialog id="bom-source-dialog" class="review-dialog">
   <div class="dialog-head row"><h2>معاينة صف المصدر</h2><form method="dialog"><button class="button">إغلاق</button></form></div>
   <div class="dialog-body"><p id="bom-source-location" class="source"></p><div id="sheet-preview" class="sheet-preview"></div></div>
@@ -158,6 +233,8 @@ main{width:min(1110px,100%);padding:44px 42px;margin-inline:auto}.eyebrow{font-s
 </dialog>
 <script src="/cad-viewer.js"></script>
 <script src="/file-tree.js"></script>
+<script src="/drawing-viewer.js"></script>
+<script src="/review-tools.js"></script>
 <script>
 const get = id => document.getElementById(id);
 let selectedFile = null;
@@ -189,9 +266,10 @@ function clearResult() {
 function selectFile(file) {
   clearResult();
   selectedFile = null;
+  get("bom-mapping-panel").hidden = true;
   status("");
-  if (file && !/\.(stp|step|xlsx|csv)$/i.test(file.name)) {
-    status("اختار ملف STEP أو STP أو XLSX أو CSV.", true);
+  if (file && !/\.(stp|step|igs|iges|xlsx|csv|dxf|dwg)$/i.test(file.name)) {
+    status("اختار ملف STEP أو IGES أو XLSX أو CSV أو DXF أو DWG.", true);
   } else if (file && (!file.size || file.size > 32 * 1024 * 1024)) {
     status("حجم الملف لازم يكون أكبر من صفر وأقل من أو يساوي ٣٢ ميجابايت.", true);
   } else {
@@ -218,13 +296,13 @@ get("drop").ondrop = event => {
 };
 
 function display(data, cached) {
-  const {preview, ...report} = data;
+  const {preview, drawing_preview, ...report} = data;
   data = report;
   result = data;
   get("source").textContent = (cached ? "نتيجة محفوظة · " : "الملف · ") + data.source;
   const measures = data.axis_extent_mm
     ? [["الأجسام الصلبة", data.solids], ...Object.entries(data.axis_extent_mm).map(([axis, value]) => [axis + " (مم)", value.toFixed(2)])]
-    : data.bom ? [] : [["أوراق العمل", data.sheets.length], ["الخلايا المسجّلة", data.sheets.reduce((count, sheet) => count + sheet.cells.length, 0)]];
+    : (data.bom || data.dxf) ? [] : [["أوراق العمل", data.sheets.length], ["الخلايا المسجّلة", data.sheets.reduce((count, sheet) => count + sheet.cells.length, 0)]];
   get("metrics").replaceChildren(...measures.map(([label, value]) => {
     const metric = document.createElement("div");
     metric.className = "metric";
@@ -244,6 +322,7 @@ function display(data, cached) {
   get("empty").hidden = true;
   get("result").hidden = false;
   get("result-actions").hidden = false;
+  get("preview-sheet").hidden = !data.bom && !data.sheets;
   get("cad-layout").hidden = !data.solid_geometry;
   get("overview-label").hidden = !data.solid_geometry;
   get("design-insights").hidden = !data.solid_geometry;
@@ -251,14 +330,17 @@ function display(data, cached) {
   get("json-details").open = !data.solid_geometry && !data.bom;
   get("bom-result").hidden = !data.bom;
   if (data.bom) renderBom(data.bom);
+  get("dxf-result").hidden = !data.dxf;
+  if (data.dxf) renderDxf(data.dxf, drawing_preview);
   get("design-insights").open = false;
-  if (data.solid_geometry) renderCad(data, preview);
+  if (data.solid_geometry) { renderCad(data, preview); configureClearance(data, cached); }
+  configureStepProperties(data, cached);
   renderQualityReport(data);
 }
 function renderBom(bom) {
   const labels = {part_code:"كود القطعة", reference_designators:"مراجع المواضع", manufacturer:"المصنّع",
     material:"الخامة", material_grade:"درجة الخامة", quantity:"كمية التصنيع", unit:"الوحدة",
-    quantity_unspecified:"كمية بنطاق غير محدد", quantity_per_parent:"كمية لكل تجميع", quantity_total:"الإجمالي",
+    quantity_unspecified:"كمية بنطاق غير محدد", quantity_per_parent:"كمية لكل تجميع", quantity_total:"الإجمالي المحفوظ", quantity_rollup:"إجمالي محسوب من التجميع",
     cad_count:"عدد CAD", item_number:"رقم السطر", description:"الوصف", part_name:"اسم الجزء",
     candidate_component:"وظيفة مرشحة", candidate_evidence:"دليل الترشيح"};
   const detail = get("bom-detail");
@@ -267,7 +349,7 @@ function renderBom(bom) {
   const columns = [
     {label:"البند", keys:[]},
     {label:"الوصف", keys:["part_name","description","candidate_component"]},
-    {label:"الكمية", keys:["quantity","quantity_per_parent","quantity_total","quantity_unspecified","cad_count","unit"]},
+    {label:"الكمية", keys:["quantity","quantity_per_parent","quantity_total","quantity_rollup","quantity_unspecified","cad_count","unit"]},
     {label:"الخامة والدرجة", keys:["material","material_grade","material_cad","material_drawing"]},
     {label:"مراجع المواضع", keys:["reference_designators"]}
   ].filter(column => !column.keys.length || bom.items.some(item => item.facts.some(fact => column.keys.includes(fact.field))));
@@ -282,7 +364,7 @@ function renderBom(bom) {
   get("bom-cad-note").textContent = bom.sheet + " · " + bom.items.length + " بند";
   function factText(fact, labeled) {
     const value = fact.value ?? (fact.raw ? "معادلة: " + fact.raw : "غير متاح");
-    const suffix = fact.status === "candidate" ? " (محتاج تأكيد)" : "";
+    const suffix = fact.status === "candidate" ? " (محتاج تأكيد)" : fact.status === "cached_excel_value" ? " (محفوظ من Excel)" : "";
     return (labeled ? (labels[fact.field] ?? fact.source.header) + " · " : "") + value + suffix;
   }
 
@@ -316,6 +398,8 @@ function renderBom(bom) {
       link.setAttribute("aria-label", "معاينة المصدر " + link.textContent);
       link.onclick = () => showBomSource(bom, item, fact);
       ref.append(link);
+      if (fact.source.inputs?.length) ref.append(" · مصادر الحساب: " + fact.source.inputs.map(input => input.cell).join(" × "));
+      if (fact.excel_formula && fact.value != null) ref.append(" · " + fact.excel_formula);
       value.append(ref);
       tile.append(key, value);
       list.append(tile);
@@ -442,7 +526,8 @@ function renderPager(id, page, total, size, change) {
 
 function renderQualityReport(data) {
   const panel = get("quality-report");
-  panel.hidden = !data.bom && !data.solid_geometry;
+  get("report-download-status").textContent = "";
+  panel.hidden = !data.bom && !data.solid_geometry && !data.dxf;
   if (panel.hidden) return;
   const coverage = [];
   const notes = [];
@@ -481,6 +566,20 @@ function renderQualityReport(data) {
     if (formulas) notes.push(formulas + " قيمة محفوظة كمعادلة من غير نتيجة محسوبة.");
     if (counts.has("quantity_unspecified")) notes.push("الكمية المكتوبة بنطاق غير محدد تحتاج تأكيد قبل مقارنتها بكمية التصنيع أو كمية التجميع.");
     notes.push("التغطية محسوبة على كل البنود في الشيت. القيم المرشحة أو غير المؤكدة تفضل بحاجة لمراجعة حتى لو كانت مكتوبة.");
+  } else if (data.dxf) {
+    const {dimensions, annotations} = data.dxf;
+    get("report-scope").textContent = data.source + " · " + dimensions.length + " بُعد و" + annotations.length + " ملاحظة";
+    if (dimensions.length) {
+      add("قيمة قياس هندسية", dimensions.filter(d => d.geometry_value != null).length, dimensions.length, "بُعد");
+      add("تفاوت أو حدود مسجلة", dimensions.filter(d => d.tolerance_style).length, dimensions.length, "بُعد");
+      add("لون عرض مقروء", dimensions.filter(d => d.display_color?.srgb).length, dimensions.length, "بُعد");
+    }
+    if (data.dxf.native_dwg) {
+      const native = data.dxf.native_dwg;
+      notes.push("اتقرا ملف DWG " + native.version_signature + " بـLibreDWG. مراجع المعاينة جاية من التمثيل المحوّل لـDXF.");
+    }
+    if (data.dxf.circles?.length) notes.push(data.dxf.circles.length + " دائرة هندسية. تحديد إن الدائرة فتحة تثبيت محتاج دليل.");
+    notes.push("الملاحظات لها مرجع في الرسم, وربطها بقطعة أو سطح يحتاج مراجعة. لون العرض يتسجل كخاصية للرسم.");
   } else {
     const solids = data.solid_geometry;
     const nodes = data.assembly?.objects ?? [];
@@ -494,6 +593,11 @@ function renderQualityReport(data) {
     if (nodes.length) {
       add("الموضع والاتجاه", nodes.filter(n => n.model_placement != null).length, nodes.length, "عنصر مستورد");
       add("بيانات أو مرجع للخامة", nodes.filter(n => ["exposed_by_import","assignment_reference"].includes(n.material?.status)).length, nodes.length, "عنصر مستورد");
+    }
+    if (data.step_metadata?.objects.length) {
+      const objects = data.step_metadata.objects;
+      add("تعيين خامة في STEP", objects.filter(o => o.assigned_material).length, objects.length, "تعريف XDE");
+      add("لون عرض معيّن في STEP", objects.filter(o => o.display_colors_srgb).length, objects.length, "تعريف XDE");
     }
     const cylindrical = solids.filter(s => s.comparison_facts?.some(f => f.field === "internal_cylindrical_surface_diameter")).length;
     if (cylindrical) notes.push(cylindrical + " من " + solids.length + " جسم فيه قياس لسطح أسطواني داخلي. ملاءمة القياس لفتحة تثبيت تحتاج تأكيد وظيفة السطح.");
@@ -533,7 +637,7 @@ function reportTemplate(data) {
   header.className = "report-header";
   header.append(document.querySelector(".mark svg").cloneNode(true));
   const title = document.createElement("h1");
-  title.textContent = data.bom ? "تقرير مراجعة قائمة المكوّنات" : "تقرير مراجعة هندسة المحوّل";
+  title.textContent = data.bom ? "تقرير مراجعة قائمة المكوّنات" : data.dxf ? "تقرير مراجعة الرسم الهندسي" : "تقرير مراجعة هندسة المحوّل";
   const source = document.createElement("p");
   source.textContent = get("report-scope").textContent;
   header.append(title, source);
@@ -543,11 +647,12 @@ function reportTemplate(data) {
   heading.textContent = "تغطية البيانات";
   page.append(heading, get("coverage-grid").cloneNode(true), get("quality-notes").cloneNode(true));
   const detail = document.createElement("h2");
-  detail.textContent = data.bom ? "البنود ومصادرها" : "الأبعاد وقياسات الأجسام";
+  detail.textContent = data.bom ? "البنود ومصادرها" : data.dxf ? "الأبعاد والملاحظات ومصادرها" : "الأبعاد وقياسات الأجسام";
   page.append(detail);
   const table = document.createElement("table");
   const head = table.createTHead().insertRow();
   const labels = data.bom ? ["البند / الصف", "البيانات من الملف", "مراجع الخلايا"]
+    : data.dxf ? ["مرجع العنصر", "البيانات من الرسم", "لون العرض"]
     : ["النطاق", "X مم", "Y مم", "Z مم", "قياس هندسي مرتبط"];
   for (const label of labels) {
     const th = document.createElement("th");
@@ -564,6 +669,12 @@ function reportTemplate(data) {
       cell.textContent = value;
     }
   };
+  if (data.thickness) {
+    const measurement = document.createElement("p");
+    measurement.textContent = "سُمك مرشح: " + numberFormat.format(data.thickness.distance_mm) + " مم · " +
+      data.thickness.faces.map(f => "الجسم " + f.solid_index + " السطح " + f.face_index).join(" ↔ ");
+    page.append(measurement);
+  }
   if (data.bom) {
     for (const item of data.bom.items) {
       append([
@@ -571,6 +682,15 @@ function reportTemplate(data) {
         item.facts.map(f => f.source.header + ": " + (f.value ?? f.raw) + (f.status === "candidate" ? " (مرشح)" : "")).join("\n"),
         item.facts.map(f => f.source.cell).join(" · ")
       ]);
+    }
+  } else if (data.dxf) {
+    for (const dim of data.dxf.dimensions) {
+      append([dim.layout + " · " + dim.handle, [dim.geometry_value, dim.geometry_unit,
+        dim.text_override, dim.tolerance_style ? "+" + dim.tolerance_style.upper + " / −" + dim.tolerance_style.lower : null].filter(v => v != null && v !== "").join(" · "),
+        dim.display_color?.srgb ?? "—"]);
+    }
+    for (const note of data.dxf.annotations) {
+      append([note.layout + " · " + note.handle, note.text, note.display_color?.srgb ?? "—"]);
     }
   } else {
     append(["الموديل كله", ...["X","Y","Z"].map(a => numberFormat.format(data.axis_extent_mm[a])), "امتدادات محاور الموديل"]);
@@ -587,7 +707,7 @@ function reportTemplate(data) {
   wrap.append(table);
   page.append(wrap);
   return '<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>تقرير مراجعة المحوّلات</title><style>' +
-    'body{margin:0;background:#f4f4f4;color:#222;font:15px/1.55 system-ui,sans-serif}article{max-width:1050px;margin:auto;padding:18px 24px 30px;background:#fff}.report-header{background:#202020;color:#fff;padding:18px 20px;border-block-end:5px solid #d71921;border-radius:8px 8px 0 0}.report-header svg{width:38px;height:38px}.report-header h1{margin:2px 0;font-size:26px}.report-header p{margin:5px 0 0;overflow-wrap:anywhere}h2{margin:20px 0 9px}.coverage-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(165px,100%),1fr));gap:7px}.coverage-card{background:#f7f7f7;padding:8px;border:1px solid #ddd;border-radius:7px;break-inside:avoid}.coverage-card h3{font-size:13px;margin:0}.coverage-card small{display:block;color:#555}.coverage-pct{color:#b31219;font-weight:bold;font-size:20px}.coverage-bar{height:4px;background:#ddd;margin:3px 0}.coverage-bar span{display:block;height:100%;background:#d71921}.quality-notes{font-size:13px}.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:start;vertical-align:top;padding:7px;border-bottom:1px solid #ddd;white-space:pre-wrap;overflow-wrap:anywhere}th{color:#fff;background:#262626}tbody tr:nth-child(even){background:#f6f6f6}@media print{body,article{background:white;margin:0;padding:0}.report-header,th,.coverage-bar span{print-color-adjust:exact}.table-wrap{overflow:visible}thead{display:table-header-group}tr{break-inside:avoid}}' +
+    '@page{size:A4;margin:12mm}body{margin:0;background:#f4f4f4;color:#222;font:15px/1.55 system-ui,sans-serif}body>article{max-width:1050px;margin:auto;padding:18px 24px 30px;background:#fff}.report-header{background:#202020;color:#fff;padding:18px 20px;border-block-end:5px solid #d71921;border-radius:8px 8px 0 0}.report-header svg{width:38px;height:38px}.report-header h1{margin:2px 0;font-size:26px}.report-header p{margin:5px 0 0;overflow-wrap:anywhere}h2{margin:20px 0 9px}.coverage-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(165px,100%),1fr));gap:7px}.coverage-card{background:#f7f7f7;padding:8px;border:1px solid #ddd;border-radius:7px;break-inside:avoid}.coverage-card h3{font-size:13px;margin:0}.coverage-card small{display:block;color:#555}.coverage-pct{color:#b31219;font-weight:bold;font-size:20px}.coverage-bar{height:4px;background:#ddd;margin:3px 0}.coverage-bar span{display:block;height:100%;background:#d71921}.quality-notes{font-size:13px}.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:start;vertical-align:top;padding:7px;border-bottom:1px solid #ddd;white-space:pre-wrap;overflow-wrap:anywhere}th{color:#fff;background:#262626}tbody tr:nth-child(even){background:#f6f6f6}@media print{body,body>article{background:white;margin:0;padding:0}.report-header,th,.coverage-bar span{print-color-adjust:exact}.table-wrap{overflow:visible}thead{display:table-header-group}tr{break-inside:avoid}}' +
     '</style><body>' + page.outerHTML + '</body></html>';
 }
 get("preview-template").onclick = () => {
@@ -598,16 +718,40 @@ get("preview-template").onclick = () => {
   frame.srcdoc = reportTemplate(result);
   previous.replaceWith(frame);
 };
-get("download-template").onclick = () => {
+get("download-template").onclick = async () => {
   if (!result) return;
-  const url = URL.createObjectURL(new Blob([reportTemplate(result)], {type:"text/html;charset=utf-8"}));
-  const link = document.createElement("a");
-  link.href = url;
-  link.download = result.source + "-review.html";
-  link.click();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  const report = result;
+  const button = get("download-template");
+  button.disabled = true;
+  button.textContent = "بيجهّز PDF…";
+  try {
+    const response = await fetch("/api/report.pdf", {
+      method: "POST", headers: {"Content-Type": "application/octet-stream"},
+      body: new TextEncoder().encode(reportTemplate(report)),
+    });
+    if (!response.ok) {
+      const error = await response.json().catch(() => ({}));
+      throw new Error(error.error || "تعذّر تنزيل التقرير.");
+    }
+    if (!response.headers.get("Content-Type")?.startsWith("application/pdf")) {
+      throw new Error("السيرفر ما رجّعش ملف PDF صالح.");
+    }
+    const url = URL.createObjectURL(await response.blob());
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = report.source.replace(/\.[^.]+$/, "") + "-review.pdf";
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 60_000);
+    get("report-download-status").textContent = "ملف PDF اتجهّز للتنزيل.";
+  } catch (error) {
+    get("report-download-status").textContent = error.message || "تعذّر تنزيل التقرير.";
+  } finally {
+    button.disabled = false;
+    button.textContent = "تنزيل PDF";
+  }
 };
-get("print-report").onclick = () => window.print();
 
 function renderJson() {
   const mode = get("view").value;
@@ -632,6 +776,7 @@ async function load(url, options, cached) {
     }
     const data = await response.json();
     if (!response.ok) throw new Error(data.error || "القراءة ما اكتملتش.");
+    reviewSource = options.body ?? null;
     display(data, cached);
     status(cached ? "اتعرضت النتيجة المحفوظة." : "اكتمل الاستخراج.");
   } catch (error) {
@@ -643,8 +788,8 @@ async function load(url, options, cached) {
     get("run").disabled = !selectedFile;
   }
 }
-function runFile(file, mode) {
-  return load("/api/design?" + new URLSearchParams({filename: file.name, mode}), {
+function runFile(file, mode, extras = {}) {
+  return load("/api/design?" + new URLSearchParams({filename: file.name, mode, ...extras}), {
     method: "POST", headers: {"Content-Type": "application/octet-stream"}, body: file
   }, false);
 }
@@ -657,6 +802,7 @@ get("form").onsubmit = async event => {
   await runFile(file, mode);
 };
 initializeFileTree();
+initializeReviewTools();
 get("sample").onclick = () => {
   if (busy) return;
   activeFileId = null;

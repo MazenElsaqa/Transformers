@@ -4,6 +4,7 @@ let fileStore;
 
 function updateFileTree() {
   get("step-files").replaceChildren();
+  get("dxf-files").replaceChildren();
   get("excel-files").replaceChildren();
   for (const record of projectFiles.values()) {
     const row = document.createElement("div");
@@ -19,7 +20,7 @@ function updateFileTree() {
       switchPipeline(true);
       selectFile(record.file);
       get("bom-preview").checked = record.mode === "bom";
-      runFile(record.file, record.mode);
+      runFile(record.file, record.mode, record.extras);
       updateFileTree();
     };
     const remove = document.createElement("button");
@@ -44,7 +45,7 @@ function updateFileTree() {
       }
     };
     row.append(open, remove);
-    get(/\.(xlsx|csv)$/i.test(record.file.name) ? "excel-files" : "step-files").append(row);
+    get(/\.(dxf|dwg)$/i.test(record.file.name) ? "dxf-files" : /\.(xlsx|csv)$/i.test(record.file.name) ? "excel-files" : "step-files").append(row);
   }
 }
 
@@ -58,10 +59,10 @@ function persistFile(method, value) {
   });
 }
 
-function rememberFile(file, mode) {
+function rememberFile(file, mode, extras) {
   const same = activeFileId && projectFiles.get(activeFileId)?.file === file;
   const id = same ? activeFileId : crypto.randomUUID();
-  const record = {id, file, mode};
+  const record = {id, file, mode, extras};
   projectFiles.set(id, record);
   activeFileId = id;
   updateFileTree();
